@@ -1,0 +1,11 @@
+schema: R003I_ENV_GATE_COMPATIBILITY_REPORT
+timestamp_utc: '2026-12-27T07:49:41Z'
+gap_id: GAP-R003H-001
+elf_schema_tests_passed: 11/11
+upstream_llm_schema_regression_check:
+  positive_rc: 0
+  tamper_rc: 11
+  zero_regression: true
+disposition: REMEDIATED_IN_ISOLATED_GENERATION_PENDING_HUMAN_GATE
+note: Dedicated 18-field ELF physics crate schema verified across 11/11 positive &
+  negative tests without modifying upstream ingridge-gen-os.

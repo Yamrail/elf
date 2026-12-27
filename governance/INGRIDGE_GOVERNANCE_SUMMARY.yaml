@@ -1,0 +1,14 @@
+governance_system: "Ingridge Generation OS (YamRail/ingridge-gen-os)"
+executed_commit: "16db397fc9acff14cb6ef1fbb43b00f6ad0dded4"
+role: "REPRODUCIBILITY_REFERENCE_ONLY"
+canonical_pin: "HUMAN_DECISION_PENDING"
+generation_history:
+  - "gen-001-r003h-pre-remediation (R003H-R003K baseline; CE-R003K-001 FAIL)"
+  - "gen-003-r003l-remediated (R003L CE-R003K-001 numeric remediation; READ-ONLY)"
+  - "gen-004-r003n-remediated (R003N CE-R003M-001 audit/exec contract remediation; READ-ONLY source for R003P)"
+  - "gen-005-r003p-archive (R003P isolated packaging generation)"
+unresolved_gaps:
+  - "GAP-R003H-001"
+  - "GAP-R003H-002"
+  - "GAP-R003H-003"
+human_gate_status: "HUMAN_GATE_REQUIRED"

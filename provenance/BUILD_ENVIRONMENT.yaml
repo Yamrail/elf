@@ -1,0 +1,6 @@
+date: "2026-12-27"
+platform: "Linux-6.12.117+-x86_64-with-glibc2.36"
+machine: "x86_64"
+rustc: "rustc 1.100.1 (20ddd0171 2026-11-25)"
+cargo: "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+timing_validity: "VM_CONTENDED_REF"

@@ -1,0 +1,7 @@
+control,component_type,coverage_status,exit_code,evidence_and_gap_notes
+yr-env-gate,PROTOTYPE_BIN,PARTIAL_ADAPTED_GOVERNANCE_GAP,0,"ALLOW (rc=0) + tamper HOLD (rc=11); schema is LLM-inference oriented (weights/tokenizer/decode_profile), non-LLM physics crate requires dedicated schema"
+yr-gen-supervisor,CORE_AGPL_BIN,APPLIED_VERIFIED,0,Sealed gen-000-r003g-baseline & gen-001-r003h-rust; verified activate -> rollback -> reactivate -> verify-ledger over process boundary (zero cross-link)
+yr-pub-quarantine,CRATE_BIN,APPLIED_VERIFIED,0,Scanned clean ELF single-crate source tree; JSON report emitted
+factory-gate,CRATE_LIB_ONLY,GOVERNANCE_GAP,0,Library crate only (no CLI binary); executed offline cargo test -p factory-gate as verification
+yr-gates,CRATE_BIN,NOT_APPLICABLE_GOVERNANCE_GAP,0,Compiled offline; policy-rule evaluator requires Ingridge deployment rule packs not authored for ELF R003H
+yr-calc-gate,CRATE_BIN,NOT_APPLICABLE_GOVERNANCE_GAP,0,Compiled offline; domain-specific calculation gate not parameterized for ELF FEM/BVH predicates

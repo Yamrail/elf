@@ -1,0 +1,57 @@
+schema: R003H_HUMAN_GATE_REVIEW_PACKAGE
+task_id: TASK-ELF-R003H-INGRIDGE-GOVERNED-RUST
+revision: R003H
+status: HUMAN_REVIEW_REQUIRED
+authority: NONE
+timestamp_utc: '2026-12-27T07:38:04Z'
+overall_disposition: PASS_WITH_GOVERNANCE_HOLDS
+executive_evidence:
+  single_crate_name: 'elf (v0.1.0, 15 modules, 0 external deps, #![forbid(unsafe_code)])'
+  rust_loc: 2164
+  cargo_test_all_targets: PASS (4 integration suites covering 19 historical CEs +
+    108 state combos)
+  cargo_clippy_deny_warnings: PASS (0 warnings)
+  cargo_build_release: PASS
+  cross_language_455_cases_python_vs_rust: 455/455 EXACT
+  rust_vs_decimal80_oracle: 399/455 EXACT, 455/455 SAFE_COMPATIBLE, 0 DISAGREEMENTS
+  evaluator_mutations_caught: 10/10
+  rust_release_p50_us_n4000: 264.93
+  python_r003g_p50_us_n4000: 2769.33
+  speedup_vs_python: 10.45
+  deterministic_sha256_n4000: 98c6494d47998b7837311157ccc6ce6d331d56667469a726ef884aac33c56cee
+  ingridge_supervisor_ledger: VERIFIED (seal -> activate -> rollback -> reactivate
+    -> verify-ledger)
+explicit_governance_gaps_for_human_decision:
+- id: GAP-R003H-001
+  severity: MEDIUM
+  control: yr-env-gate
+  detail: Schema YAMRAIL-MCAF-ENV-MANIFEST-GATE-N01-R001 is designed for open-weight
+    LLM deployments; ELF physics crate artifacts were mapped into schema slots as
+    a partial adaptation.
+- id: GAP-R003H-002
+  severity: LOW
+  control: factory-gate
+  detail: Library-only crate in ingridge-gen-os without a standalone CLI binary; verified
+    via offline unit tests only.
+- id: GAP-R003H-003
+  severity: LOW
+  control: ingridge-commit-pin
+  detail: Work order cited commit b195d7498dd0f30fe83bf232c78839715424659d for v0.5.1-r005,
+    whereas upstream tag resolves to 89cc7b636ee5a6d71712f01780a32089b2b60b83 and
+    HEAD is 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4.
+mandatory_holds_preserved:
+  public_release: HOLD
+  junk02_execution: HOLD
+  github_actions_arm64_execution: HOLD
+  oq002_threshold_lock: MEASURED_PENDING
+  timing_validity: VM_CONTENDED_REF
+  safety_certification: NOT_GRANTED
+  production_readiness: NOT_ESTABLISHED
+  human_review_required: true
+next_human_decisions_required:
+- Approve or revise Ingridge env-gate schema extension for non-LLM physics crates
+  (GAP-R003H-001).
+- Approve legal/license review for ELF standalone crate release vs Fairy (AGPL-3.0-or-later)
+  and NVIDIA Warp (Apache-2.0).
+- Authorize uncontended JUNK02 (x86_64) and Arm64 hardware benchmarking to transition
+  OQ-002 from MEASURED_PENDING.

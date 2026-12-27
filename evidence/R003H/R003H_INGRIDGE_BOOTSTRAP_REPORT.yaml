@@ -1,0 +1,60 @@
+schema: R003H_INGRIDGE_BOOTSTRAP_REPORT
+task_id: TASK-ELF-R003H-INGRIDGE-GOVERNED-RUST
+timestamp_utc: '2026-12-27T07:38:04Z'
+ingridge_repository:
+  url: https://github.com/Yamrail/ingridge-gen-os
+  local_read_only_clone: /tmp/ingridge_gen_os
+  git_status: CLEAN
+  actual_head_commit: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+  tag_v0_5_1_r005_commit: b195d7498dd0f30fe83bf232c78839715424659d
+  work_order_reported_commit: b195d7498dd0f30fe83bf232c78839715424659d
+  commit_pin_discrepancy_note: Work order cited b195d7498dd0f30fe83bf232c78839715424659d
+    for v0.5.1-r005, whereas live GitHub repo tag v0.5.1-r005 resolves to 89cc7b636ee5a6d71712f01780a32089b2b60b83
+    and HEAD (v0.5.3-rc.1) is 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4. Recorded transparently
+    without mutation.
+  licensing_boundary:
+    core_yr_gen_supervisor: AGPL-3.0-only (STRICT_ZERO_CROSS_LINK; process/CLI boundary
+      only)
+    crates_and_prototypes: Apache-2.0
+    third_party_notice: FIRST.org BSD-2-Clause in crates/yr-cvss4
+executed_controls:
+  yr_env_gate_positive:
+    returncode: 0
+    output:
+      verdict: ALLOW
+      mode: boot
+      exit_code: 0
+      environment_manifest_sha256: e0a550bae9df7e4883037be1e8834d51679c0edc32bb7ca61a910106bb158517
+      failed_checks: []
+      checked_at_utc: '2026-12-27T07:38:28Z'
+      ledger_ready_digest_record:
+        manifest_id: elf-r003h-rust-single-crate-20261227
+        environment_manifest_sha256: e0a550bae9df7e4883037be1e8834d51679c0edc32bb7ca61a910106bb158517
+        verdict: ALLOW
+        boot_eligible: true
+    scope_caveat: 'PARTIAL_ADAPTED_GOVERNANCE_GAP: yr-env-gate schema (N01-R001) targets
+      open-weight LLM artifacts; ELF crate files pinned into schema slots.'
+  yr_env_gate_negative_fail_closed:
+    returncode: 11
+    expected_exit_code: 11
+    fail_closed_verified: true
+  yr_gen_supervisor:
+    seal_baseline_rc: 0
+    seal_r003h_rc: 0
+    activate_baseline_rc: 0
+    activate_r003h_rc: 0
+    rollback_to_baseline_rc: 0
+    reactivate_r003h_rc: 0
+    verify_ledger_rc: 0
+    verify_ledger_stdout: '{"verdict":"VALID","entries":4,"head_sha256":"b670ada290080d5c129d64258b8dafe9b787bee96f7bc17dd9f38c992486eb28"}'
+    rollback_verified: true
+  yr_pub_quarantine_crate_source:
+    returncode: 0
+    stdout: "{\n  \"tool\": \"yr-pub-quarantine\",\n  \"authority_effect\": \"NONE\"\
+      ,\n  \"verdict\": \"PASS\",\n  \"exit_code\": 0,\n  \"rule_count\": 12,\n  \"\
+      files_scanned\": 22,\n  \"allowlisted_count\": 0,\n  \"violations_count\": 0,\n\
+      \  \"violations\": []\n}"
+    report_path: quarantine_crate_report.json
+  factory_gate_library_tests:
+    returncode: 0
+    governance_gap: Library crate only; no standalone CLI binary exists in ingridge-gen-os.

@@ -1,0 +1,24 @@
+schema: R003K_INDEPENDENT_REVALIDATION
+task_id: TASK-ELF-R003K-SUBNORMAL-TRACER-FALSIFICATION
+timestamp_utc: '2026-12-27T08:26:12Z'
+campaign_verdict: FAIL
+tracer_remediation_verdict: PASS_TRACER_NOW_FAIL_CLOSED_ON_INV_S_OVERFLOW
+rust_crate_verdict: FAIL_CONFIRMED_NUMERIC_DEFECT_CE_R003K_001_HUMAN_APPROVAL_REQUIRED_TO_PATCH
+mandatory_regressions:
+  ADV_SUBNORMAL_remediated_tracer_status: INVALID_NUMERIC_TRACE
+  ADV_SUBNORMAL_first_triggered: C3B_INV_S_OVERFLOW_1_DIV_S_INF
+  k04_boundary_cases_tested: 15
+  k04_confirmed_false_negatives_in_unmodified_rust: 3
+  r003j_56_non_exact_cases_remediated_tracer_match: 56/56
+  rust_crate_unmodified_sha256_verified: true
+mandatory_release_gate:
+  public_release: HOLD
+  junk02_execution: HOLD
+  github_actions_arm64_execution: HOLD
+  oq002_threshold_lock: MEASURED_PENDING
+  timing_validity: VM_CONTENDED_REF
+  safety_certification: NOT_GRANTED
+  legal_license_compliance: HUMAN_LEGAL_REVIEW_REQUIRED
+  production_readiness: NOT_ESTABLISHED
+  human_review_required: true
+  automatic_release: PROHIBITED

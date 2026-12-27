@@ -1,0 +1,116 @@
+schema: "YR_ELF_R003M_FAIL_CLOSED_ATOMICITY_AUDIT"
+revision: "R003M"
+date: "2026-12-27"
+baseline_crate: "elf_r003l_governed/elf_crate (READ-ONLY, UNMODIFIED)"
+summary:
+  total_tests_executed: 13
+  passed: 13
+  failed: 0
+  scratch_pool_reuse_verified_across_all_faults: true
+  partial_state_corruption_count: 0
+  overall_m04_verdict: "PASS"
+tests:
+  - test_id: "volume_underflow"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "volume_overflow"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "fault_at_chunk_head"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "fault_at_chunk_middle"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "fault_at_chunk_tail"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "mixed_valid_invalid_elements"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "coefficient_nan"
+    error_or_result: "NonFiniteInput"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "coefficient_infinity"
+    error_or_result: "NonFiniteInput"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "e4202dda60290aa78fc4cc4dffa76abe4cb9630be2c67251c9925d62741ad59e"
+    post_or_reuse_sha256: "cbe2b6407cf3e7e80aed6edfc17b914782a2c615df532c1414b4db13ca7aae44"
+    verdict: "PASS"
+  - test_id: "accumulation_overflow_shared_node"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "f8691b2514f84fb7bedfb34cece62ff82a17b292f82c148a911ecf1a5a1f31d7"
+    post_or_reuse_sha256: "f8691b2514f84fb7bedfb34cece62ff82a17b292f82c148a911ecf1a5a1f31d7"
+    verdict: "PASS"
+  - test_id: "inverse_volume_overflow"
+    error_or_result: "PhysicalOutputUnrepresentable"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "536d002dc428d8779d0e9463e90642a8323e29c1975982e9453dd0e9cba75753"
+    post_or_reuse_sha256: "536d002dc428d8779d0e9463e90642a8323e29c1975982e9453dd0e9cba75753"
+    verdict: "PASS"
+  - test_id: "memory_budget_boundary"
+    error_or_result: "ResourceLimitExceeded"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "884ba3da3c8fff0b2a1dbe13611c182c28588e168b67338dcaa8b659fc48cac6"
+    post_or_reuse_sha256: "884ba3da3c8fff0b2a1dbe13611c182c28588e168b67338dcaa8b659fc48cac6"
+    verdict: "PASS"
+  - test_id: "circuit_breaker_transition"
+    error_or_result: "TRANSITION_VERIFIED"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "closed_to_open_to_pending_to_closed"
+    post_or_reuse_sha256: "true"
+    verdict: "PASS"
+  - test_id: "rollback_after_rejection"
+    error_or_result: "CommitFailedRolledBack"
+    circuit_breaker_tripped_or_verified: true
+    pre_equals_post_sha256: true
+    scratch_pool_reuse_after_failure_ok: true
+    pre_sha256: "4b06fe39c61ec4ea0d17c022da4ce33178582fd92ef58cf509395bda084d5a2d"
+    post_or_reuse_sha256: "4b06fe39c61ec4ea0d17c022da4ce33178582fd92ef58cf509395bda084d5a2d"
+    verdict: "PASS"

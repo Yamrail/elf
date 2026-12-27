@@ -1,0 +1,5 @@
+check_id,target,result,detail
+REG-01,cargo_test_offline_all_targets,PASS,rc=0 (19 historical CEs + 108 state combos)
+REG-02,cargo_clippy_deny_warnings,PASS,rc=0
+REG-03,cargo_build_release,PASS,rc=0
+REG-04,455_cases_strict_independent_evaluator,PASS,"py_rust=455/455, oracle_safe=455/455, violations=0"

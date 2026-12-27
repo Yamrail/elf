@@ -1,0 +1,12 @@
+schema: R003I_ORACLE_FALSIFICATION_REPORT
+timestamp_utc: '2026-12-27T07:48:41Z'
+mandatory_tests_total: 14
+mandatory_tests_passed: 14
+all_mandatory_tests_passed: true
+oracle_requirements_verified:
+  evaluates_from_exact_float64_bits: true
+  no_pre_decimal_float64_arithmetic: true
+  distinguishes_input_vs_eval_precision: true
+  oracle_exceptions_fail_closed: true
+  zero_shared_functions_with_rust_impl: true
+evaluator_blindspots_remaining: 0

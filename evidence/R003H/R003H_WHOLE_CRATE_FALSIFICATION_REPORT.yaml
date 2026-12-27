@@ -1,0 +1,27 @@
+schema: R003H_WHOLE_CRATE_FALSIFICATION_REPORT
+task_id: TASK-ELF-R003H-INGRIDGE-GOVERNED-RUST
+timestamp_utc: '2026-12-27T07:38:04Z'
+integrated_crate_verdict: PASS_WITH_GOVERNANCE_HOLDS
+adversarial_audit_summary:
+  python_vs_rust_455_cases_exact: 455/455
+  rust_vs_decimal80_oracle_safe_compatible: 455/455
+  rust_vs_decimal80_oracle_exact: 399/455
+  historical_19_counterexamples_regression: 19/19 PASS
+  state_integrity_108_combinations: 108/108 PASS (0 corruptions)
+  evaluator_mutation_detection: 10/10 CAUGHT
+  cross_run_determinism_sha256_n4000: 98c6494d47998b7837311157ccc6ce6d331d56667469a726ef884aac33c56cee
+  cross_run_determinism_verified: true
+  unsafe_code_blocks: 0
+  external_crate_dependencies: 0
+performance_comparison_vm_contended_ref:
+  timing_validity: VM_CONTENDED_REF
+  oq002_threshold_lock: MEASURED_PENDING
+  n_tets: 4000
+  chunk_size: 256
+  r003g_python_p50_us: 2769.33
+  r003h_rust_release_p50_us: 264.93
+  speedup_factor_vs_python: 10.45
+  fault_head_trip_p50_us: 6.63
+  fault_tail_trip_p50_us: 254.44
+  note: VM latency is reference-only (VM_CONTENDED_REF). Real target locking on JUNK02
+    / Arm64 remains HOLD.

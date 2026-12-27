@@ -1,0 +1,109 @@
+schema: R003I_NUMERIC_DISAGREEMENT_ROOTCAUSE
+timestamp_utc: '2026-12-27T07:48:41Z'
+total_non_exact_cases: 56
+all_56_explained: true
+false_positives: 0
+false_negatives: 0
+wrong_degeneracy_class: 0
+unknowns: 0
+clusters:
+  C3_F64_VOLUME_NOISE_FLOOR_SLIVER_ANISO: 54
+  C2_F64_CANCELLATION_SIGN_FLOOR: 1
+  C1_F64_SPAN_OVERFLOW: 1
+taxonomy_breakdown:
+  CONSERVATIVE_FAIL_CLOSED: 54
+  FLOAT64_ROUNDING: 1
+  OVERFLOW: 1
+critical_finding: All 56/56 non-exact cases are genuinely degenerate or inverted according
+  to the independent Decimal(80) oracle (55 NEAR_DEGENERATE, 1 INVERTED). ZERO valid
+  positive tetrahedra were falsely rejected (FALSE_POSITIVE=0), ZERO degenerate/inverted
+  tetrahedra were accepted (FALSE_NEGATIVE=0), and Rust matches Python 56/56. The
+  difference is strictly IEEE-754 f64 noise-floor / exponent-overflow fail-closed
+  containment (NUMERICALLY_UNCERTAIN or OUT_OF_SUPPORTED_RANGE) vs infinite-exponent
+  Decimal(80) exact resolution.
+derivative_adversarial_probes:
+  total_probes: 16
+  py_rust_exact_matches: 16
+  false_negatives: 0
+  false_positives: 0
+  probe_details:
+  - case_id: NEXTAFTER_NEAR_1E12_BELOW_1ULP
+    rust_primary: NEAR_DEGENERATE
+    python_primary: NEAR_DEGENERATE
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_1E12_EXACT
+    rust_primary: NEAR_DEGENERATE
+    python_primary: NEAR_DEGENERATE
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_1E12_ABOVE_1ULP
+    rust_primary: NEAR_DEGENERATE
+    python_primary: NEAR_DEGENERATE
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_1E12_NEG_EXACT
+    rust_primary: INVERTED
+    python_primary: INVERTED
+    oracle_primary: INVERTED
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_ERRBOUND_BELOW_1ULP
+    rust_primary: NUMERICALLY_UNCERTAIN
+    python_primary: NUMERICALLY_UNCERTAIN
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_ERRBOUND_EXACT
+    rust_primary: NUMERICALLY_UNCERTAIN
+    python_primary: NUMERICALLY_UNCERTAIN
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_ERRBOUND_ABOVE_1ULP
+    rust_primary: NUMERICALLY_UNCERTAIN
+    python_primary: NUMERICALLY_UNCERTAIN
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true
+  - case_id: NEXTAFTER_NEAR_ERRBOUND_NEG_EXACT
+    rust_primary: NUMERICALLY_UNCERTAIN
+    python_primary: NUMERICALLY_UNCERTAIN
+    oracle_primary: INVERTED
+    py_rust_match: true
+  - case_id: SIGNED_ZERO_VALID
+    rust_primary: VALID_POSITIVE
+    python_primary: VALID_POSITIVE
+    oracle_primary: VALID_POSITIVE
+    py_rust_match: true
+  - case_id: SIGNED_ZERO_COPLANAR
+    rust_primary: COLLAPSED
+    python_primary: COLLAPSED
+    oracle_primary: COLLAPSED
+    py_rust_match: true
+  - case_id: SUBNORMAL_MIN_POS
+    rust_primary: VALID_POSITIVE
+    python_primary: VALID_POSITIVE
+    oracle_primary: VALID_POSITIVE
+    py_rust_match: true
+  - case_id: SUBNORMAL_1E310
+    rust_primary: VALID_POSITIVE
+    python_primary: VALID_POSITIVE
+    oracle_primary: VALID_POSITIVE
+    py_rust_match: true
+  - case_id: PERM_EVEN_VALID
+    rust_primary: VALID_POSITIVE
+    python_primary: VALID_POSITIVE
+    oracle_primary: VALID_POSITIVE
+    py_rust_match: true
+  - case_id: PERM_ODD_INVERTED
+    rust_primary: INVERTED
+    python_primary: INVERTED
+    oracle_primary: INVERTED
+    py_rust_match: true
+  - case_id: SIGN_FLIP_ALL_INVERTED
+    rust_primary: INVERTED
+    python_primary: INVERTED
+    oracle_primary: INVERTED
+    py_rust_match: true
+  - case_id: ANISO_1E6_1E-6
+    rust_primary: NUMERICALLY_UNCERTAIN
+    python_primary: NUMERICALLY_UNCERTAIN
+    oracle_primary: NEAR_DEGENERATE
+    py_rust_match: true

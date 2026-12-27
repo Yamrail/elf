@@ -1,0 +1,42 @@
+schema: R003I_ELF_GOVERNANCE_RULEPACK
+timestamp_utc: '2026-12-27T07:49:41Z'
+gap_id: GAP-R003H-002
+rules:
+- MEMORY_BUDGET_ENFORCED
+- CIRCUIT_BREAKER_ACTIVE
+- UNSAFE_CODE_FORBIDDEN
+- ZERO_EXTERNAL_DEPENDENCIES
+- ORACLE_MANIFEST_PRESENT
+- REGRESSION_MANIFEST_PRESENT
+- ATOMIC_COMMIT_VERIFIED
+- ROLLBACK_GENERATION_AVAILABLE
+- HUMAN_GATE_REQUIRED
+baseline_evaluation:
+  MEMORY_BUDGET_ENFORCED: PASS
+  CIRCUIT_BREAKER_ACTIVE: PASS
+  UNSAFE_CODE_FORBIDDEN: PASS
+  ZERO_EXTERNAL_DEPENDENCIES: PASS
+  ORACLE_MANIFEST_PRESENT: PASS
+  REGRESSION_MANIFEST_PRESENT: PASS
+  ATOMIC_COMMIT_VERIFIED: PASS
+  ROLLBACK_GENERATION_AVAILABLE: PASS
+  HUMAN_GATE_REQUIRED: PASS
+mutation_detection_rate: 9/9
+upstream_control_mapping:
+  yr-calc-gate:
+    applicability: APPLIED_VERIFIED
+    budget_accept_rc: 0
+    budget_reject_rc: 10
+    safety_factor_accept_rc: 0
+    safety_factor_reject_rc: 10
+  yr-gates:
+    applicability: PARTIAL_CLI_VERIFIED_ELF_RULEPACK_ISOLATED
+    malformed_fail_closed_rc: 12
+    note: Upstream yr-gates enforces Ingridge JSON policy gates (fail-closed rc=12
+      verified); ELF-specific 9-rule pack defined in isolated generation pending Human
+      Gate.
+  factory-gate:
+    applicability: LIBRARY_ONLY_ADAPTER_REQUIRED_GOVERNANCE_GAP
+    offline_unit_tests_rc: 0
+    note: factory-gate is a Rust library crate with no CLI binary in ingridge-gen-os;
+      requires thin CLI adapter if invoked across process boundary.

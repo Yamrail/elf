@@ -1,0 +1,139 @@
+schema: R003J_NUMERICAL_BOUNDARY_VERDICT
+task_id: TASK-ELF-R003J-THREE_POINT_EVIDENCE_CLOSURE
+timestamp_utc: '2026-12-27T08:10:02Z'
+verdict: VERIFIED_NO_CRATE_DEFECT_R003I_REPORTING_BUG_FIXED
+mathematical_derivation_of_error_bound:
+  code_location: src/numeric.rs lines 157-161 & 204-217 (classify_tet_normalized)
+    and lines 305-315 (validate_tet_fast)
+  formula: err_bound = 32.0 * f64::EPSILON * ref_u_vol, where ref_u_vol = (max_i ||u_i||_2)^3
+    and u_i = edge_i / max_j ||edge_j||_inf
+  is_input_dependent: true
+  range_of_ref_u_vol: 1.0 <= ref_u_vol <= 3^(3/2) (~5.196152), hence 7.105427e-15
+    <= err_bound <= 3.692088e-14
+  algebraic_equivalence: '|det_u| <= 32 * eps * ref_u_vol  <=>  |rel_q| = |det_u /
+    ref_u_vol| <= 32 * eps = 7.105427357601002e-15'
+  applied_to: Normalized 3x3 determinant det_u = dot(cross(u0, u1), u2) to guard against
+    IEEE-754 f64 catastrophic cancellation noise floor (~32 ulp).
+root_cause_of_rand_sliver_252_and_307_discrepancy:
+  defect_location: R003I reporting script (elf_r003i_part1_forensics.py) logged unscaled
+    constant 32*eps=7.105427e-15 instead of actual input-dependent 32*eps*ref_u_vol=1.492299e-14.
+  rust_crate_defect: false
+  all_56_cases_satisfy_actual_input_dependent_bound: true
+  suspicious_cases_verified:
+    RAND_SLIVER_252:
+      det_u: 7.187766748797588e-15
+      ref_u_vol: 2.1002247498779747
+      actual_input_dependent_err_bound: 1.4922994394893683e-14
+      r003i_misreported_constant_err_bound: 7.105427357601002e-15
+      det_u_le_actual_err_bound: true
+      rel_q: 3.422379794931569e-15
+      rel_q_le_32_eps: true
+      first_triggered_condition: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+      rust_classification: NUMERICALLY_UNCERTAIN
+      oracle_classification: NEAR_DEGENERATE
+    RAND_SLIVER_307:
+      det_u: 8.860152103032242e-15
+      ref_u_vol: 2.1002247498779747
+      actual_input_dependent_err_bound: 1.4922994394893683e-14
+      r003i_misreported_constant_err_bound: 7.105427357601002e-15
+      det_u_le_actual_err_bound: true
+      rel_q: 4.218668551328626e-15
+      rel_q_le_32_eps: true
+      first_triggered_condition: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+      rust_classification: NUMERICALLY_UNCERTAIN
+      oracle_classification: NEAR_DEGENERATE
+evaluation_order_verified:
+- 1. Non-finite coordinates -> NON_FINITE_INPUT
+- 2. Edge subtraction overflow -> OUT_OF_SUPPORTED_RANGE
+- 3. Zero global scale s==0 -> COLLAPSED
+- 4. Exact zero det_u==0 -> local edge normalization fallback or COLLAPSED
+- 5. |det_u| <= 32*eps*ref_u_vol -> NUMERICALLY_UNCERTAIN (rounding noise floor)
+- 6. det_u < 0 -> INVERTED
+- 7. Any collapsed edge/face label -> COLLAPSED
+- 8. rel_q < 1e-12 -> NEAR_DEGENERATE (geometric quality guard)
+- 9. Otherwise -> VALID_POSITIVE
+remediation_action: Zero changes to `elf` Rust crate (implementation was already mathematically
+  exact). Fixed R003J audit tracer to emit exact input-dependent err_bound = 32*eps*ref_u_vol
+  for all 56 cases + 11 adversarial boundary probes.
+adversarial_boundary_probes_11:
+- case_id: ADV_NEXTAFTER_BELOW_BOUNDARY
+  det_u: 2.009718347115232e-14
+  err_bound: 2.0097183471152325e-14
+  rel_q: 7.1054273576009995e-15
+  first_triggered: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+  rust: NUMERICALLY_UNCERTAIN
+  oracle: NEAR_DEGENERATE
+- case_id: ADV_NEXTAFTER_AT_BOUNDARY
+  det_u: 2.0097183471152322e-14
+  err_bound: 2.0097183471152325e-14
+  rel_q: 7.105427357601001e-15
+  first_triggered: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+  rust: NUMERICALLY_UNCERTAIN
+  oracle: NEAR_DEGENERATE
+- case_id: ADV_NEXTAFTER_ABOVE_BOUNDARY
+  det_u: 2.0097183471152325e-14
+  err_bound: 2.0097183471152325e-14
+  rel_q: 7.105427357601002e-15
+  first_triggered: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+  rust: NUMERICALLY_UNCERTAIN
+  oracle: NEAR_DEGENERATE
+- case_id: ADV_SIGNED_ZERO
+  det_u: 1.0
+  err_bound: 2.0097183471152325e-14
+  rel_q: 0.3535533905932737
+  first_triggered: NONE_VALID_POSITIVE
+  rust: VALID_POSITIVE
+  oracle: VALID_POSITIVE
+- case_id: ADV_SUBNORMAL
+  det_u: .nan
+  err_bound: .nan
+  rel_q: .nan
+  first_triggered: NONE_VALID_POSITIVE
+  rust: VALID_POSITIVE
+  oracle: VALID_POSITIVE
+- case_id: ADV_NEAR_DEGENERATE_POSITIVE
+  det_u: 1.0e-13
+  err_bound: 2.0097183471152325e-14
+  rel_q: 3.535533905932737e-14
+  first_triggered: C7_REL_Q_LT_1E12
+  rust: NEAR_DEGENERATE
+  oracle: NEAR_DEGENERATE
+- case_id: ADV_NEAR_DEGENERATE_NEGATIVE
+  det_u: -1.0e-13
+  err_bound: 2.0097183471152325e-14
+  rel_q: -3.535533905932737e-14
+  first_triggered: C6_DET_U_NEGATIVE
+  rust: INVERTED
+  oracle: INVERTED
+- case_id: ADV_ANISOTROPIC_TET
+  det_u: 1.0e-200
+  err_bound: 7.105427357601002e-15
+  rel_q: 1.0e-200
+  first_triggered: C5_ABS_DET_U_LE_ERR_BOUND_32_EPS_REF_U_VOL
+  rust: NUMERICALLY_UNCERTAIN
+  oracle: NEAR_DEGENERATE
+- case_id: ADV_EXTREME_SCALE
+  det_u: 1.0
+  err_bound: 2.0097183471152325e-14
+  rel_q: 0.3535533905932737
+  first_triggered: NONE_VALID_POSITIVE
+  rust: VALID_POSITIVE
+  oracle: VALID_POSITIVE
+- case_id: ADV_VERTEX_PERMUTATION_ODD
+  det_u: -1.0
+  err_bound: 2.0097183471152325e-14
+  rel_q: -0.3535533905932737
+  first_triggered: C6_DET_U_NEGATIVE
+  rust: INVERTED
+  oracle: INVERTED
+- case_id: ADV_COORDINATE_TRANSLATION
+  det_u: 1.0
+  err_bound: 2.0097183471152325e-14
+  rel_q: 0.3535533905932737
+  first_triggered: NONE_VALID_POSITIVE
+  rust: VALID_POSITIVE
+  oracle: VALID_POSITIVE
+remaining_uncertainty: Physical volume representability in f64 (e.g., s=1e-150 gives
+  det_u=1.0 VALID_POSITIVE in normalized coordinates while physical volume s^3/6 underflows
+  f64 to 0.0) is distinguished in physical_volume_status; caller-side physical scaling
+  remains caller responsibility per Warp API contract.

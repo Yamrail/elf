@@ -1,0 +1,9 @@
+schema: R003I_NUMERIC_COUNTEREXAMPLE_INDEX
+timestamp_utc: '2026-12-27T07:48:41Z'
+new_numeric_counterexamples_found: 0
+false_positive_counterexamples: 0
+false_negative_counterexamples: 0
+wrong_degeneracy_class_counterexamples: 0
+notes: All 56 non-exact cases and 16 derivative probes (nextafter, signed_zero, subnormal,
+  permutations, sign-flips, anisotropic) confirmed fail-closed without false negatives
+  or false positives.

@@ -1,0 +1,71 @@
+schema: R003L_INGRIDGE_GOVERNANCE_AUDIT
+task_id: TASK-ELF-R003L-CRITICAL-NUMERIC-REMEDIATION
+timestamp_utc: '2026-12-27T08:39:34Z'
+governance_reference:
+  executed_head_reproducibility_only: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+  historical_tag_v0_5_1_r005_peeled: b195d7498dd0f30fe83bf232c78839715424659d
+  canonical_pin: HUMAN_DECISION_PENDING
+  ingridge_upstream_clean: true
+  nvidia_warp_upstream_clean: true
+generation_lifecycle:
+  previous_generation_read_only: gen-001-r003h-pre-remediation
+  remediation_generation_isolated: gen-003-r003l-remediated
+  seal_rcs:
+  - 0
+  - 0
+  activate_rcs:
+  - 0
+  - 0
+  - 0
+  rollback_rc: 0
+  verify_ledger_rc: 0
+additional_controls:
+  yr_calc_gate_memory_budget_rc: 0
+  yr_gates_malformed_fail_closed_rc: 12
+  factory_gate: GOVERNANCE_GAP_LIBRARY_ONLY (explicitly held; no CLI binary)
+mandatory_10_governance_tests_passed: 10/10
+mandatory_10_governance_tests:
+- test: valid_environment
+  expected: ALLOW_RC_0
+  actual_rc: 0
+  passed: true
+- test: invalid_environment
+  expected: HOLD_RC_11
+  actual_rc: 11
+  passed: true
+- test: source_digest_tampering
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: oracle_manifest_tampering
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: regression_manifest_tampering
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: unauthorized_generation
+  expected: NON_ZERO_FAIL_CLOSED
+  actual_rc: 10
+  passed: true
+- test: corrupted_ledger
+  expected: NON_ZERO_FAIL_CLOSED
+  actual_rc: 11
+  passed: true
+- test: rollback_generation
+  expected: RC_0
+  actual_rc: 0
+  passed: true
+- test: reactivation
+  expected: RC_0
+  actual_rc: 0
+  passed: true
+- test: publication_quarantine
+  expected: RC_0
+  actual_rc: 0
+  passed: true
+open_governance_gaps_preserved:
+- GAP-R003H-001
+- GAP-R003H-002
+- GAP-R003H-003

@@ -1,0 +1,23 @@
+schema: R003I_ELF_ENV_GATE_SCHEMA
+schema_version: 0.1.0-draft-isolated
+status: PROPOSED_FOR_HUMAN_GATE_ADOPTION
+upstream_ingridge_unmodified: true
+required_fields:
+  artifact_type: enum [RUST_PHYSICS_CRATE]
+  crate_name: string (e.g. 'elf')
+  crate_version: semver string
+  source_commit: string (git commit or sealed generation id)
+  source_sha256: 64 lowercase hex digest over sorted crate sources
+  cargo_lock_sha256: 64 lowercase hex digest of Cargo.lock
+  rustc_version: exact rustc --version string
+  target_triple: enum [x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu]
+  cpu_architecture: enum [x86_64, aarch64]
+  simd_capabilities: list[string] (e.g. [SCALAR, AVX2] or [SCALAR, NEON])
+  unsafe_policy: enum [forbid]
+  external_dependency_count: u32 (must be 0)
+  oracle_manifest_sha256: 64 lowercase hex
+  regression_manifest_sha256: 64 lowercase hex
+  memory_budget_contract: '{max_scratch_bytes: u64 > 0, enforced: true}'
+  circuit_breaker_contract: '{half_perimeter_fail_closed: true}'
+  rollback_generation: string (must exist in sealed supervisor store)
+  human_gate_status: enum [HUMAN_REVIEW_REQUIRED]

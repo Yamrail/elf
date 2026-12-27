@@ -1,0 +1,105 @@
+schema: "YR_ELF_R003M_HUMAN_GATE_REVIEW_PACKAGE"
+revision: "R003M"
+date: "2026-12-27"
+overall_disposition: "PASS_WITH_BOUNDED_FINDINGS_AND_GOVERNANCE_HOLDS"
+source_modification_prohibited_verified: true
+r003l_crate_files_hashed: 22
+m03_physical_representability_summary:
+  total_cases: 20
+  r003l_required_cases: 8
+  adv_extension_cases: 11
+  vol_unrepresentable_blocked_by_fem: 10
+  vol_unrepresentable_total: 10
+  audit_fem_contract_mismatches: 10
+  subnormal_q_committed_cases: 1
+  non_finite_committed_cases: 0
+  state_corruption_on_reject: 0
+m04_atomicity_summary:
+  total_tests_executed: 13
+  passed: 13
+  failed: 0
+  scratch_pool_reuse_verified_across_all_faults: true
+  partial_state_corruption_count: 0
+  overall_m04_verdict: "PASS"
+m05_findings_summary:
+  critical_findings: 0
+  medium_findings: 1
+  low_findings: 1
+  info_sibling_observations: 1
+  finding_ids:
+    - "CE-R003M-001"
+    - "CE-R003M-002"
+    - "OBS-R003M-SIBLING-001"
+m06_independent_revalidation:
+  r003l_cargo_test_rc: 0
+  r003l_cargo_test_summaries:
+    - "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    - "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    - "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s"
+  evaluator_mutations_detected: "10/10"
+  evaluator_mutations:
+    - mutation_id: "MUT01_SILENT_UNDERFLOW_COMMIT"
+      expected_signal: "UNREPRESENTABLE_VOL_COMMITTED"
+      detected: true
+    - mutation_id: "MUT02_SILENT_OVERFLOW_COMMIT"
+      expected_signal: "NONFINITE_COMMIT"
+      detected: true
+    - mutation_id: "MUT03_REJECT_STATE_CORRUPTION"
+      expected_signal: "STATE_CORRUPTION"
+      detected: true
+    - mutation_id: "MUT04_CB_NOT_TRIPPED_ON_REJECT"
+      expected_signal: "CB_NOT_TRIPPED"
+      detected: true
+    - mutation_id: "MUT05_INVALID_NAN_COMMITTED"
+      expected_signal: "INVALID_GEOM_COMMITTED"
+      detected: true
+    - mutation_id: "MUT06_INVERTED_TET_COMMITTED"
+      expected_signal: "INVALID_GEOM_COMMITTED"
+      detected: true
+    - mutation_id: "MUT07_AUDIT_FEM_PARITY_DETECTED"
+      expected_signal: "AUDIT_FEM_MISMATCH"
+      detected: true
+    - mutation_id: "MUT08_SUBNORMAL_Q_DETECTED"
+      expected_signal: "SUBNORMAL_Q_COMMITTED"
+      detected: true
+    - mutation_id: "MUT09_M04_PARTIAL_WRITE"
+      expected_signal: "M04_STATE_CORRUPTION"
+      detected: true
+    - mutation_id: "MUT10_M04_SCRATCH_POISON"
+      expected_signal: "M04_SCRATCH_REUSE_FAIL"
+      detected: true
+ingridge_governance_verification:
+  all_core_checks_passed: true
+  details:
+    yr_env_gate_valid_rc: 0
+    yr_env_gate_tampered_rc: 11
+    yr_gen_supervisor_seal1_rc: 0
+    yr_gen_supervisor_seal2_rc: 0
+    yr_gen_supervisor_activate1_rc: 0
+    yr_gen_supervisor_activate2_rc: 0
+    yr_gen_supervisor_rollback_rc: 0
+    yr_gen_supervisor_reactivate_rc: 0
+    yr_gen_supervisor_verify_ledger_rc: 0
+    unauthorized_generation_rejected: true
+    tampered_ledger_rejected: true
+    yr_pub_quarantine_scan_rc: 0
+    yr_calc_gate_budget_rc: 0
+    yr_gates_malformed_rejected: true
+    ingridge_head_commit: "16db397fc9acff14cb6ef1fbb43b00f6ad0dded4"
+    ingridge_tag_v0_5_1_r005_peeled: "b195d7498dd0f30fe83bf232c78839715424659d"
+    canonical_pin: "HUMAN_DECISION_PENDING"
+mandatory_release_gates:
+  public_release: "HOLD"
+  junk02_execution: "HOLD"
+  github_actions_arm64_execution: "HOLD"
+  oq002_threshold_lock: "MEASURED_PENDING"
+  timing_validity: "VM_CONTENDED_REF"
+  safety_certification: "NOT_GRANTED"
+  legal_license_compliance: "HUMAN_LEGAL_REVIEW_REQUIRED"
+  production_readiness: "NOT_ESTABLISHED"
+  human_review_required: true
+  automatic_release: "PROHIBITED"
+human_gate_decisions_requested:
+  - "D1: Authorize R003N bounded remediation for CE-R003M-001 (align fem_audit_exhaustive with fem_integrate_scatter physical volume check) and CE-R003M-002 (gate subnormal q = phys_vol * 0.25)."
+  - "D2: Decide whether to include sibling inv_s = 1.0/s cleanup in intersect.rs and sparse.rs (OBS-R003M-SIBLING-001) in R003N."
+  - "D3: Decide Ingridge canonical_pin (HEAD 16db397f vs v0.5.1-r005 b195d749)."

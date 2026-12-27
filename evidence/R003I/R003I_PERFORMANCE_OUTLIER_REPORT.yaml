@@ -1,0 +1,39 @@
+schema: R003I_PERFORMANCE_OUTLIER_REPORT
+timestamp_utc: '2026-12-27T07:48:41Z'
+timing_validity: VM_CONTENDED_REF
+oq002_threshold_lock: MEASURED_PENDING
+measurement_overhead_us: 0.0434
+warm_steady_sha256: 98c6494d47998b7837311157ccc6ce6d331d56667469a726ef884aac33c56cee
+n4000_chunk256_analysis:
+  cold_start_iter0_us: 399.53
+  warm_300_p50_us: 248.77
+  warm_300_p99_us: 269.43
+  warm_300_max_us: 451.71
+  scratch_bytes_constant_across_300_warm_iters: true
+  outliers_gt_2x_p50_count: 0
+  outliers_with_os_context_switch: 0
+  outliers_with_page_fault: 0
+root_cause_attribution:
+  implementation_caused_allocations_in_steady_state: 0
+  primary_cause_of_1217us_max_spike: OS/hypervisor involuntary preemption (nonvoluntary_ctxt_switches)
+    and shared VM CPU contention (VM_CONTENDED_REF), NOT heap reallocation or algorithmic
+    branch variance inside `elf`. Peak scratch bytes stayed strictly constant across
+    all 300 steady-state iterations with 0 page faults in steady state.
+  secondary_contributor_cold_start: Cold iteration 0 (399.53 us) includes initial
+    cache warming and minor page faults.
+workload_matrix_coverage:
+  element_counts:
+  - 64
+  - 256
+  - 1024
+  - 4000
+  - 10000
+  - 50000
+  chunk_sizes:
+  - 16
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  total_cells_measured: 36

@@ -1,0 +1,9 @@
+[package]
+name = "elf"
+version = "0.1.0"
+edition = "2021"
+description = "ELF (Edge / Legacy Fail-closed): zero-dependency, forbid(unsafe_code) CPU safety shell for Warp-compatible APIs."
+license = "Apache-2.0"
+
+[dependencies]
+# Strictly zero external registry dependencies (R003H contract).

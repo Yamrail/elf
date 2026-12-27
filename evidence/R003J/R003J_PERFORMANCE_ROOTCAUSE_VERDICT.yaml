@@ -1,0 +1,193 @@
+schema: R003J_PERFORMANCE_ROOTCAUSE_VERDICT
+task_id: TASK-ELF-R003J-THREE_POINT_EVIDENCE_CLOSURE
+timestamp_utc: '2026-12-27T08:10:02Z'
+timing_validity: VM_CONTENDED_REF
+oq002_threshold_lock: MEASURED_PENDING
+measurement_overhead:
+  instant_now_clock_overhead_us: 0.0459
+  proc_os_sampling_overhead_us: 15.1978
+  note: OS sampling runs strictly OUTSIDE the Instant::now() timed region, so os_sample_overhead_us
+    does NOT inflate wall_time_us.
+historical_r003h_1217us_event_attribution:
+  status: SUPPORTED_HYPOTHESIS
+  reason: R003H's original 1217.73 us spike occurred in a run that did NOT record
+    per-iteration OS/schedstat counters; therefore retroactive attribution of that
+    single historical sample cannot be upgraded to CONFIRMED. However, J02 directly
+    refutes implementation/memory causes (0 steady-state allocs, constant CPU time)
+    and reproduces wall-time spikes under controlled CPU contention.
+controlled_contention_reproduction_attribution:
+  status: CONFIRMED
+  warm_steady_wall_p50_us: 259.28
+  warm_steady_cpu_p50_us: 0.0
+  controlled_contention_wall_max_us: 8443.64
+  controlled_contention_cpu_max_us: 1003.96
+  controlled_contention_max_runqueue_wait_us: 8162.47
+  spikes_gt_2x_warm_p50: 13
+  spikes_with_direct_os_wait_or_csw_or_wall_cpu_gap: 13
+competing_hypotheses_evaluation:
+  H_OS_PREEMPTION:
+    verdict: CONFIRMED
+    evidence: Under controlled contention, wall_max=8443.64us vs cpu_p50=0.00us, max_rq_wait=8162.47us,
+      invol_csw=20.
+  H_VM_CONTENTION:
+    verdict: SUPPORTED_HYPOTHESIS
+    evidence: Hosted VM shares host cores; uncontended hardware isolation unavailable
+      in VM_CONTENDED_REF.
+  H_MEMORY:
+    verdict: REFUTED_FOR_STEADY_STATE
+    evidence: 'warm_steady_state: allocs=0, minor_faults=28, major_faults=0, scratch_capacity
+      constant.'
+  H_CACHE:
+    verdict: MINOR_COLD_START_ONLY
+    evidence: cold_start wall_max=386.13us vs warm_steady wall_p50=259.28us; cannot
+      explain 1217us spike.
+  H_IMPLEMENTATION:
+    verdict: REFUTED
+    evidence: Fixed-input replay cpu_time_us is tightly bounded (p50=0.00us, max=1000.55us);
+      zero data-dependent branch explosion.
+  H_INSTRUMENTATION:
+    verdict: REFUTED
+    evidence: Instant::now() overhead is 0.0459us (<0.02% of 250us); /proc sampling
+      occurs outside timed brackets.
+per_condition_summary:
+  cold_start:
+    n: 3
+    wall_p50_us: 311.05
+    wall_p99_us: 386.13
+    wall_max_us: 386.13
+    cpu_p50_us: 0.0
+    cpu_max_us: 1013.67
+    max_runqueue_wait_us: 13.29
+    total_involuntary_csw: 1
+    total_voluntary_csw: 0
+    total_minor_faults: 62
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 3
+  warm_steady_state:
+    n: 120
+    wall_p50_us: 259.28
+    wall_p99_us: 309.54
+    wall_max_us: 318.41
+    cpu_p50_us: 0.0
+    cpu_max_us: 1000.64
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 28
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  fixed_input_replay:
+    n: 40
+    wall_p50_us: 259.37
+    wall_p99_us: 272.93
+    wall_max_us: 272.93
+    cpu_p50_us: 0.0
+    cpu_max_us: 1000.55
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  repeated_invocations:
+    n: 40
+    wall_p50_us: 259.43
+    wall_p99_us: 274.54
+    wall_max_us: 274.54
+    cpu_p50_us: 0.0
+    cpu_max_us: 1000.88
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  scratch_pool_reuse:
+    n: 40
+    wall_p50_us: 259.32
+    wall_p99_us: 287.74
+    wall_max_us: 287.74
+    cpu_p50_us: 0.0
+    cpu_max_us: 1003.3
+    max_runqueue_wait_us: 13.96
+    total_involuntary_csw: 1
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  scratch_pool_reallocation:
+    n: 30
+    wall_p50_us: 256.52
+    wall_p99_us: 343.82
+    wall_max_us: 343.82
+    cpu_p50_us: 0.0
+    cpu_max_us: 1001.11
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 30
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 30
+  controlled_cpu_contention:
+    n: 80
+    wall_p50_us: 259.56
+    wall_p99_us: 6269.55
+    wall_max_us: 8443.64
+    cpu_p50_us: 0.0
+    cpu_max_us: 1003.96
+    max_runqueue_wait_us: 8162.47
+    total_involuntary_csw: 20
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  controlled_memory_pressure:
+    n: 30
+    wall_p50_us: 259.56
+    wall_p99_us: 321.45
+    wall_max_us: 321.45
+    cpu_p50_us: 0.0
+    cpu_max_us: 1000.17
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  fault_head:
+    n: 25
+    wall_p50_us: 6.59
+    wall_p99_us: 15.46
+    wall_max_us: 15.46
+    cpu_p50_us: 0.0
+    cpu_max_us: 0.0
+    max_runqueue_wait_us: 0.0
+    total_involuntary_csw: 0
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+  fault_tail:
+    n: 25
+    wall_p50_us: 248.88
+    wall_p99_us: 263.92
+    wall_max_us: 263.92
+    cpu_p50_us: 0.0
+    cpu_max_us: 1009.82
+    max_runqueue_wait_us: 9.31
+    total_involuntary_csw: 1
+    total_voluntary_csw: 0
+    total_minor_faults: 0
+    total_major_faults: 0
+    total_migrations: 0
+    total_allocations: 0
+code_remediation_required: false

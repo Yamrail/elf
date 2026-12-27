@@ -1,0 +1,18 @@
+schema: R003I_WHOLE_CRATE_REVALIDATION_REPORT
+timestamp_utc: '2026-12-27T07:51:19Z'
+separation_of_duties:
+  implementation_worker: R003I_REMEDIATION
+  verification_worker: R003I_INDEPENDENT_IVV
+cargo_test_rc: 0
+cargo_clippy_rc: 0
+cargo_release_rc: 0
+historical_counterexamples_19: 19/19 PASS
+state_integrity_108_combinations: 108/108 PASS (0 violations)
+evaluator_mutations_14_mandatory: 14/14 PASS
+cross_language_455_cases:
+  python_vs_rust_exact: 455/455
+  rust_vs_decimal80_exact: 399/455
+  rust_vs_decimal80_safe_compatible: 455/455
+  strict_independent_evaluator_passed: true
+  violations: 0
+new_critical_or_high_counterexamples: 0

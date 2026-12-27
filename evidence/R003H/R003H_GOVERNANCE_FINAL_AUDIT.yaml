@@ -1,0 +1,31 @@
+schema: R003H_GOVERNANCE_FINAL_AUDIT
+task_id: TASK-ELF-R003H-INGRIDGE-GOVERNED-RUST
+timestamp_utc: '2026-12-27T07:38:04Z'
+ingridge_ledger_verification:
+  returncode: 0
+  stdout: '{"verdict":"VALID","entries":4,"head_sha256":"b670ada290080d5c129d64258b8dafe9b787bee96f7bc17dd9f38c992486eb28"}'
+  active_generation: gen-001-r003h-rust
+  rollback_generation: gen-000-r003g-baseline
+  rollback_tested_and_verified: true
+quarantine_scans:
+  crate_source_rc: 0
+  r003h_outputs_rc: 0
+immutability_checks:
+  nvidia_warp_repo_clean: true
+  ingridge_gen_os_repo_clean: true
+  r003a_to_r003g_artifacts_untouched: true
+boundary_and_license_checks:
+  elf_vs_fairy_boundary: MAINTAINED (ELF is Warp-compat fail-closed shell; zero Fairy/atg-physics-core
+    code copied)
+  ingridge_agpl_boundary: MAINTAINED (yr-gen-supervisor invoked strictly via CLI process
+    boundary; zero Cargo dependency or cross-link)
+  legal_license_compliance: HUMAN_LEGAL_REVIEW_REQUIRED
+mandatory_holds:
+  public_release: HOLD
+  junk02_execution: HOLD
+  github_actions_arm64_execution: HOLD
+  oq002_threshold_lock: MEASURED_PENDING
+  timing_validity: VM_CONTENDED_REF
+  safety_certification: NOT_GRANTED
+  production_readiness: NOT_ESTABLISHED
+  human_review_required: true

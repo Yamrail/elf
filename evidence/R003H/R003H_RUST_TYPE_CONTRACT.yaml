@@ -1,0 +1,80 @@
+schema: R003H_RUST_TYPE_CONTRACT
+crate_name: elf
+crate_version: 0.1.0
+edition: '2021'
+unsafe_policy: '#![forbid(unsafe_code)]'
+external_dependencies: []
+modules:
+- module: api
+  types:
+  - ExecutionMode
+  - WriteMode
+  - FaultHook
+  - ElfTelemetry
+  - ElfOutcome<T>
+- module: errors
+  types:
+  - ElfError
+  - ElfErrorKind
+  semantics: Explicit typed Result<T, ElfError>; zero panics on adversarial inputs
+- module: memory_budget
+  types:
+  - MemoryBudget
+  semantics: Hard cap on peak scratch/allocation bytes; fail-closed on budget breach
+- module: scratch
+  types:
+  - ElfScratchPool
+  semantics: Reusable chunk-local staging buffers; zero per-call heap reallocation
+    after warmup
+- module: circuit_breaker
+  types:
+  - CircuitBreaker
+  - BreakerState
+  semantics: Half-perimeter trip guard; tracks trip_count, last_reason, tripped flag
+- module: numeric
+  types:
+  - TetPrimaryClass
+  - TetClassification
+  - TetScaleMetrics
+  semantics: Exact scale-normalized 3D tet & triangle predicates matching R003G Decimal(80)
+    oracle
+- module: indices
+  types:
+  - SharedIndexPipe
+  semantics: Bounds-checked, non-negative, overflow-safe index piping across workloads
+- module: fem
+  types:
+  - fem_integrate_scatter
+  semantics: Chunked FEM integrate-scatter with pre-commit validation and atomic staged
+    commit
+- module: sparse
+  types:
+  - sparse_bsr_solve
+  semantics: BSR block-diagonal conditioning & singularity guard
+- module: bvh
+  types:
+  - bvh_query
+  semantics: Depth/visit-budgeted BVH traversal with AABB finiteness validation
+- module: hashgrid
+  types:
+  - hashgrid_query
+  semantics: Cell-budgeted HashGrid neighbor query with collision/radius guard
+- module: closest
+  types:
+  - closest_sign_query
+  semantics: Closest-point sign query with manifold/open-boundary topology guard
+- module: intersect
+  types:
+  - ray_tri_intersect
+  semantics: Ray-triangle intersection with normalized direction & degenerate triangle
+    guard
+- module: transaction
+  types:
+  - TransactionMachine
+  - TxState
+  semantics: 'Explicit state machine: Idle -> Staged -> Committed | Aborted | Poisoned'
+- module: evidence
+  types:
+  - sha256_bytes
+  - sha256_f64_slice
+  semantics: Zero-dependency pure-Rust FIPS 180-4 SHA-256 deterministic output digest

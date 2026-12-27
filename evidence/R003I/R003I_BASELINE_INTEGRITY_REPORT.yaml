@@ -1,0 +1,39 @@
+schema: R003I_BASELINE_INTEGRITY_REPORT
+task_id: TASK-ELF-R003I-ONE_PASS_DEEP_AUDIT
+timestamp_utc: '2026-12-27T07:48:41Z'
+execution_budget:
+  policy: BOUNDED_BUT_ADAPTIVE
+  cpu_budget_seconds: 300
+  memory_limit_mb: 2048
+  per_test_timeout_seconds: 60
+r003h_manifest_reverification:
+  outputs_checked: 13
+  output_mismatches: []
+  crate_sources_checked: 19
+  crate_mismatches: []
+  integrity_status: VERIFIED
+crate_structural_verification:
+  modules_found: 15
+  module_list:
+  - api.rs
+  - bvh.rs
+  - circuit_breaker.rs
+  - closest.rs
+  - errors.rs
+  - evidence.rs
+  - fem.rs
+  - hashgrid.rs
+  - indices.rs
+  - intersect.rs
+  - memory_budget.rs
+  - numeric.rs
+  - scratch.rs
+  - sparse.rs
+  - transaction.rs
+  cargo_lock_present: true
+  external_dependencies_zero: false
+  forbid_unsafe_present: true
+oracle_independence_verification:
+  no_shared_implementation_imports: true
+  uses_exact_decimal_from_float: true
+  decimal_precision_digits: 80

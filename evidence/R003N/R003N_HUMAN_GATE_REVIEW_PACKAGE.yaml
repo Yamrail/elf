@@ -1,0 +1,39 @@
+schema: "YR_ELF_R003N_HUMAN_GATE_REVIEW_PACKAGE"
+revision: "R003N"
+date: "2026-12-27"
+overall_disposition: "HOLD_PENDING_SUBNORMAL_CONTRACT_AND_HUMAN_GATE"
+scoped_remediation_verdicts:
+  CE-R003M-001_audit_exec_parity: "PASS (remediated in CHANGE-R003N-001: 10->0 single-tet mismatches, 5/5 mesh parity)"
+  CE-R003N-EVIDENCE-001_atomicity_hash_forensics: "PASS (root cause confirmed as R003M evidence generator schema conflation, zero Rust state corruption; remediated in CHANGE-R003N-002; 8/8 adversarial evidence tests passed)"
+  CE-R003M-002_subnormal_q_output: "HOLD (CONTRACT_UNDEFINED; zero unapproved threshold added; exact Decimal(100) proof shows 1.0/q overflows f64 for phys_vol in [2^-1022, 2^-1021))"
+  OBS-R003M-SIBLING-001_intersect_sparse_inv_s: "DEFERRED_SEPARATE_AUDIT (intersect.rs and sparse.rs verified untouched)"
+verification_summary:
+  cargo_test_clippy_release_all_rc_0: true
+  n04_adversarial_evidence_tests: "8/8"
+  n06_evaluator_mutations: "11/11"
+  n07_ingridge_governance_all_passed: true
+  r003l_and_r003m_readonly_preserved: true
+remaining_unknowns:
+  - "Whether downstream Fairy consumers ever compute inverse lumped nodal mass 1.0 / out_nodal_mass[i] without an explicit normal-range guard."
+  - "Non-FEM sibling inv_s = 1.0 / s behavior in intersect.rs and sparse.rs (deferred to separate audit)."
+  - "Bare-metal Arm64 / OQ-002 non-contended timing thresholds."
+remaining_holds:
+  subnormal_q_contract: "HOLD (CONTRACT_UNDEFINED)"
+  public_release: "HOLD"
+  junk02_execution: "HOLD"
+  github_actions_arm64_execution: "HOLD"
+  oq002_threshold_lock: "MEASURED_PENDING"
+  timing_validity: "VM_CONTENDED_REF"
+  safety_certification: "NOT_GRANTED"
+  legal_license_compliance: "HUMAN_LEGAL_REVIEW_REQUIRED"
+  production_readiness: "NOT_ESTABLISHED"
+  human_review_required: true
+  automatic_release: "PROHIBITED"
+  unresolved_governance_gaps:
+    - "GAP-R003H-001"
+    - "GAP-R003H-002"
+    - "GAP-R003H-003"
+human_decisions_required:
+  - "H1 (CE-R003M-002): Select STRICT_NORMAL_ONLY (gate q >= F64_MIN_NORMAL) or FINITE_SUBNORMAL_ALLOWED (document finite-only out_nodal_mass and require caller 1/M guard)."
+  - "H2 (OBS-R003M-SIBLING-001): Authorize separate audit for intersect.rs and sparse.rs."
+  - "H3 (Ingridge canonical_pin): Decide canonical commit pin (HEAD 16db397f vs v0.5.1-r005 b195d749)."

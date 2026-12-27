@@ -1,0 +1,93 @@
+schema: R003J_GOVERNANCE_DECISION_MATRIX
+task_id: TASK-ELF-R003J-THREE_POINT_EVIDENCE_CLOSURE
+timestamp_utc: '2026-12-27T08:10:02Z'
+status: HUMAN_REVIEW_REQUIRED
+authority: NONE
+upstream_ingridge_unmodified: true
+upstream_warp_unmodified: true
+gaps_for_human_decision:
+  GAP-R003H-001:
+    control: yr-env-gate
+    issue: NON_LLM_PHYSICS_CRATE_SCHEMA
+    technical_evidence:
+      r003i_18_field_schema: R003I_ELF_ENV_GATE_SCHEMA.yaml
+      positive_and_negative_tests: 11/11
+      upstream_llm_schema_zero_regression: true
+      diff_vs_llm_schema: Replaces LLM weights/tokenizer/decode_profile slots with
+        Rust crate source_sha256, cargo_lock_sha256, rustc_version, target_triple,
+        unsafe_policy, external_dependency_count, oracle/regression manifests, memory_budget_contract,
+        circuit_breaker_contract.
+    options:
+      ADOPT_AS_UPSTREAM_EXTENSION: Adds physics-crate schema v0.2 alongside LLM schema
+        in ingridge-gen-os; requires upstream PR & review.
+      KEEP_AS_ELF_LOCAL_ADAPTER: Zero upstream coupling; ELF validates via local verifier
+        while calling upstream yr-gen-supervisor & yr-pub-quarantine.
+      REVISE_SCHEMA: Modify field set before adoption.
+      HOLD: Maintain current hold without adopting either path.
+    default_recommendation: HOLD
+  GAP-R003H-002:
+    controls:
+    - factory-gate
+    - yr-gates
+    - yr-calc-gate
+    issue: LIBRARY_ONLY_AND_RULEPACK_BOUNDARY
+    technical_evidence:
+      yr_calc_gate: APPLIED_VERIFIED on ELF MemoryBudget (0/10) and safety-factor
+        (0/10).
+      yr_gates: Malformed fail-closed verified (rc=12); 9-rule ELF rulepack verified
+        9/9 mutations in isolated generation.
+      factory_gate: Upstream crate is rlib-only (no [[bin]] target); offline cargo
+        test -p factory-gate passes (rc=0); uncovered CLI path explicitly preserved
+        as GOVERNANCE_GAP.
+    options:
+      ADD_THIN_CLI_ADAPTER: Build minimal CLI wrapper around factory-gate in upstream
+        or isolated repo to enable process-boundary invocation.
+      KEEP_LIBRARY_ONLY_WITH_EXPLICIT_BOUNDARY: Accept factory-gate as out-of-scope
+        for CLI process boundary and rely on yr-calc-gate + ELF 9-rule pack + yr-gen-supervisor
+        + yr-pub-quarantine.
+      REVISE_RULEPACK: Expand or tighten the 9 ELF rules.
+      HOLD: Maintain current hold.
+    default_recommendation: HOLD
+  GAP-R003H-003:
+    control: ingridge-commit-pin
+    issue: CANONICAL_BASELINE_SELECTION
+    technical_evidence:
+      v0_5_1_r005_tag_object: 89cc7b636ee5a6d71712f01780a32089b2b60b83
+      v0_5_1_r005_peeled_commit: b195d7498dd0f30fe83bf232c78839715424659d
+      peeled_matches_r003h_work_order: true
+      executed_head_commit: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+      commits_ahead: 21
+      git_diff_shortstat: 151 files changed, 52469 insertions(+), 504 deletions(-)
+      key_contract_differences: v0.5.3-rc.1 (HEAD) adds Option 2 directory license
+        cutover (core/ AGPL-3.0-only, STRICT_ZERO_CROSS_LINK), mandatory PQ11_LICENSE_POLICY
+        in yr-pub-quarantine, yr_kern_gate/watchdog, and CE-STRESS-01..07 fixes.
+    options:
+      PIN_V0_5_1_R005: Pin historical work-order peeled commit b195d749; requires
+        rebuilding & re-running all governance checks on v0.5.1-r005 (loses Option
+        2 AGPL cutover & PQ11).
+      PIN_V0_5_3_RC1: Adopt executed HEAD 16db397f as canonical baseline; aligns with
+        all R003H-R003J binary evidence and Option 2 AGPL isolation.
+      REQUIRE_ADDITIONAL_REVALIDATION: Run comparative dual-pin audit on both commits
+        before selecting.
+      HOLD: Maintain current hold without promoting HEAD.
+    default_recommendation: HOLD
+cross_stage_regression_summary:
+  cargo_test_offline_all_targets_rc: 0
+  cargo_clippy_deny_warnings_rc: 0
+  cargo_build_release_rc: 0
+  historical_19_counterexamples: 19/19 PASS
+  state_integrity_108_combinations: 108/108 PASS
+  numerical_oracle_455_cases_strict_eval: PASS (violations=0)
+  evaluator_mutations_14_cases: 14/14 PASS
+  ingridge_negative_governance_8_cases: 8/8
+mandatory_release_gate:
+  public_release: HOLD
+  junk02_execution: HOLD
+  github_actions_arm64_execution: HOLD
+  oq002_threshold_lock: MEASURED_PENDING
+  timing_validity: VM_CONTENDED_REF
+  safety_certification: NOT_GRANTED
+  legal_license_compliance: HUMAN_LEGAL_REVIEW_REQUIRED
+  production_readiness: NOT_ESTABLISHED
+  human_review_required: true
+  automatic_release: PROHIBITED

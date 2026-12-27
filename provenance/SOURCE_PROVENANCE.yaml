@@ -1,0 +1,6 @@
+source_generation: "gen-004-r003n-remediated"
+upstream_nvidia_warp_reference: "39433fae3470d30b0de570652ebedbf2595583b2 (READ-ONLY, ZERO CODE COPIED)"
+ingridge_reference_commit: "16db397fc9acff14cb6ef1fbb43b00f6ad0dded4 (REPRODUCIBILITY_REFERENCE_ONLY)"
+fairy_code_included: false
+external_cargo_dependencies: 0
+unsafe_code_policy: "forbid"

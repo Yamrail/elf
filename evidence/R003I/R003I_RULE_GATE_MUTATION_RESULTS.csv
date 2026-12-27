@@ -1,0 +1,10 @@
+rule_id,baseline_verdict,mutated_verdict,mutation_result,injected_fault
+MEMORY_BUDGET_ENFORCED,PASS,FAIL_CLOSED,DETECTED,"{""peak_scratch_bytes"": 33554432}"
+CIRCUIT_BREAKER_ACTIVE,PASS,FAIL_CLOSED,DETECTED,"{""circuit_breaker_active"": false}"
+UNSAFE_CODE_FORBIDDEN,PASS,FAIL_CLOSED,DETECTED,"{""unsafe_blocks"": 1}"
+ZERO_EXTERNAL_DEPENDENCIES,PASS,FAIL_CLOSED,DETECTED,"{""external_dependency_count"": 1}"
+ORACLE_MANIFEST_PRESENT,PASS,FAIL_CLOSED,DETECTED,"{""oracle_manifest_sha256"": """"}"
+REGRESSION_MANIFEST_PRESENT,PASS,FAIL_CLOSED,DETECTED,"{""regression_manifest_sha256"": """"}"
+ATOMIC_COMMIT_VERIFIED,PASS,FAIL_CLOSED,DETECTED,"{""state_integrity_violations"": 1}"
+ROLLBACK_GENERATION_AVAILABLE,PASS,FAIL_CLOSED,DETECTED,"{""rollback_verified"": false}"
+HUMAN_GATE_REQUIRED,PASS,FAIL_CLOSED,DETECTED,"{""authority"": ""AUTO_RELEASE""}"

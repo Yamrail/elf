@@ -1,0 +1,53 @@
+schema: R003I_GOVERNANCE_FINAL_AUDIT
+timestamp_utc: '2026-12-27T07:51:19Z'
+supervisor_lifecycle_verified: true
+quarantine_scan_r003i_outputs_rc: 0
+negative_governance_tests_passed: 8/8
+negative_governance_tests:
+- test: invalid_environment_manifest
+  expected: HOLD_RC_11
+  actual_rc: 11
+  passed: true
+- test: modified_crate_source
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: modified_oracle_manifest
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: modified_regression_manifest
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: unauthorized_generation
+  expected: NON_ZERO_FAIL_CLOSED
+  actual_rc: 10
+  passed: true
+- test: missing_rollback_generation
+  expected: HOLD
+  actual: HOLD
+  passed: true
+- test: corrupted_ledger
+  expected: NON_ZERO_FAIL_CLOSED
+  actual_rc: 11
+  passed: true
+- test: invalid_release_metadata
+  expected: REJECT_RC_10
+  actual_rc: 10
+  passed: true
+immutability:
+  nvidia_warp_clean: true
+  ingridge_gen_os_clean: true
+  r003h_evidence_untouched: true
+mandatory_release_gate:
+  public_release: HOLD
+  junk02_execution: HOLD
+  github_actions_arm64_execution: HOLD
+  oq002_threshold_lock: MEASURED_PENDING
+  timing_validity: VM_CONTENDED_REF
+  safety_certification: NOT_GRANTED
+  legal_license_compliance: HUMAN_LEGAL_REVIEW_REQUIRED
+  production_readiness: NOT_ESTABLISHED
+  human_review_required: true
+  automatic_release: PROHIBITED

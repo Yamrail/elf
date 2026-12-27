@@ -1,0 +1,8 @@
+control,r003h_status,r003i_status,evidence
+yr-env-gate,PARTIAL_ADAPTED_GOVERNANCE_GAP,REMEDIATED_ISOLATED_SCHEMA_PENDING_HUMAN_GATE,11/11 ELF 18-field schema tests + upstream LLM zero regression
+yr-gen-supervisor,APPLIED_VERIFIED,APPLIED_VERIFIED,"3 generations sealed, activate/rollback/reactivate/verify-ledger rc=0, corrupted ledger & unauthorized gen rejected"
+yr-pub-quarantine,APPLIED_VERIFIED,APPLIED_VERIFIED,R003I outputs rc=0 (0 violations); missing LICENSE/NOTICE negative test rejected rc=10
+yr-calc-gate,NOT_APPLICABLE_GOVERNANCE_GAP,APPLIED_VERIFIED,Real binary verified on ELF MemoryBudget (0/10) and safety-factor (0/10)
+yr-gates,NOT_APPLICABLE_GOVERNANCE_GAP,PARTIAL_CLI_VERIFIED_ELF_RULEPACK_ISOLATED,Real binary malformed fail-closed rc=12 + 9/9 ELF rulepack mutation tests
+factory-gate,GOVERNANCE_GAP,GOVERNANCE_GAP_LIBRARY_ONLY,Library-only crate in upstream ingridge-gen-os; offline unit tests rc=0; CLI adapter pending Human Gate
+ingridge-commit-pin,GOVERNANCE_GAP,PROVENANCE_RESOLVED_PENDING_HUMAN_PIN,v0.5.1-r005 tag object 89cc7b63 -> peeled b195d749 == work order; executed HEAD 16db397f

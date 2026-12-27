@@ -1,0 +1,19 @@
+schema: R003I_LEDGER_VERIFICATION
+timestamp_utc: '2026-12-27T07:51:19Z'
+generations_sealed:
+- gen-000-r003g-baseline
+- gen-001-r003h-rust
+- gen-002-r003i-audit
+seal_rcs:
+- 0
+- 0
+- 0
+activate_rcs:
+- 0
+- 0
+- 0
+- 0
+rollback_rc: 0
+verify_ledger_rc: 0
+verify_ledger_stdout: '{"verdict":"VALID","entries":5,"head_sha256":"444c815ae8a1d08f83bd69d3c0e7a2615b28ee821e0f203997ff06128a7fb940"}'
+corrupted_ledger_rejected_rc: 11

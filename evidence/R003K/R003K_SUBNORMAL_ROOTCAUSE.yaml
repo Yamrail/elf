@@ -1,0 +1,66 @@
+schema: R003K_SUBNORMAL_ROOTCAUSE
+task_id: TASK-ELF-R003K-SUBNORMAL-TRACER-FALSIFICATION
+timestamp_utc: '2026-12-27T08:26:12Z'
+overall_verdict: FAIL
+verdict_reason: CONFIRMED CRITICAL RUST_NUMERIC_DEFECT (CE-R003K-001) + TRACER_NAN_PROPAGATION
+  (CE-R003K-002). Rust crate left UNMODIFIED per invariants.rust_crate.modification=PROHIBITED.
+root_cause_classification: MULTIPLE_CAUSES (RUST_NUMERIC_DEFECT + TRACER_NAN_PROPAGATION)
+k01_reconstructed_input:
+  case_id: ADV_SUBNORMAL
+  input_float64_bits: 0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd
+  subnormal_coordinate_info:
+    hex: 000000000c1069cd
+    sign: 0
+    biased_exp: 0
+    mantissa_hex: 000000c1069cd
+    kind: SUBNORMAL
+  rust_functions:
+  - src/numeric.rs::classify_tet_normalized (lines 81-261)
+  - src/numeric.rs::validate_tet_fast (lines 265-319)
+  tracer_function: elf_r003j_runner.py::trace_numeric_conditions
+k02_mechanism:
+  exact_threshold: s < 1.0 / f64::MAX = 5.562684646268003e-309 (covers ALL subnormals
+    <= 2.225e-308 AND tiny normals in [2.225e-308, 5.5627e-309))
+  first_nan_operation: inv_s = 1.0 / s overflows to +inf; then edges * inv_s computes
+    0.0 * +inf = NaN
+  why_rust_classify_returned_valid_positive: In src/numeric.rs lines 163-253, all
+    5 comparisons (det_u==0, abs(det_u)<=err_bound, det_u<0, !labels.is_empty(), rel_q<1e-12)
+    evaluate to FALSE on NaN, causing silent fall-through to line 254 (TetPrimaryClass::ValidPositive).
+  internal_rust_inconsistency: On ADV_SUBNORMAL, classify_tet_normalized returns VALID_POSITIVE
+    while validate_tet_fast returns false (None) because line 314 `det_u > err_bound`
+    is FALSE on NaN!
+k03_independent_oracle:
+  geometry: VALID_POSITIVE
+  physical_representation: UNDERFLOW_TO_ZERO
+  api_contract: REJECT_REQUIRED_ON_NAN_OR_USE_DIRECT_DIVISION
+  oracle_exact_det: '1.000000e-945'
+  oracle_rel_q: '3.535534e-1'
+k04_confirmed_false_negatives:
+- case_id: K04_10_anisotropic_subnormal_tetrahedron
+  rust_classify: VALID_POSITIVE
+  rust_validate_fast: false
+  oracle_primary: NEAR_DEGENERATE
+  input_bits: 0000000000000000,0000000000000000,0000000000000000,000012688b70e62b,0000000000000000,0000000000000000,0000000000000000,00000000000007e8,0000000000000000,0000000000000000,0000000000000000,00000000000007e8
+  input_sha256: 61e63fed09222c02841c8637235bb022db09c07d447d65d60010c4da71a26467
+- case_id: K04_12_subnormal_with_vertex_permutation_INVERTED
+  rust_classify: VALID_POSITIVE
+  rust_validate_fast: false
+  oracle_primary: INVERTED
+  input_bits: 0000000000000000,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd
+  input_sha256: 009cc340d4a725addb5ffef4a65502da26599cae5ab89b7acddedb4b628a275b
+- case_id: K04_15_ADVERSARIAL_COPLANAR_SUBNORMAL_FALSE_NEGATIVE
+  rust_classify: VALID_POSITIVE
+  rust_validate_fast: false
+  oracle_primary: COLLAPSED
+  input_bits: 0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,00000000060834e7,00000000060834e7,0000000000000000
+  input_sha256: 707a7f4cc90da878a7818642117a77d93422514107a16281af479c93aa5376ac
+k04_classify_vs_fast_divergences:
+- K04_01_original_ADV_SUBNORMAL
+- K04_02_minimum_positive_subnormal
+- K04_09_uniform_subnormal_tetrahedron
+- K04_10_anisotropic_subnormal_tetrahedron
+- K04_12_subnormal_with_vertex_permutation_INVERTED
+- K04_13_exact_inv_s_threshold_BELOW_5.56e-309
+- K04_15_ADVERSARIAL_COPLANAR_SUBNORMAL_FALSE_NEGATIVE
+rust_crate_unmodified_verified: true
+proposed_rust_fix_status: DOCUMENTED_UNAPPLIED_HUMAN_REVIEW_REQUIRED

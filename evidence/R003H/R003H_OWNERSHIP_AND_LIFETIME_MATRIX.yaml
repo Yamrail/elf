@@ -1,0 +1,15 @@
+schema: R003H_OWNERSHIP_AND_LIFETIME_MATRIX
+invariants:
+- All input geometry slices (&[[f64; 3]], &[[i32; 4]]) are immutably borrowed; caller
+  data cannot be mutated.
+- Destination output slice (&mut [f64]) is exclusively borrowed and NEVER written
+  until all chunks pass validation in TransactionMachine::Staged.
+- ElfScratchPool is exclusively borrowed (&mut ElfScratchPool) for deterministic buffer
+  reuse without interior mutability or global statics.
+- CircuitBreaker and TransactionMachine are explicit mutable state handles (&mut),
+  eliminating hidden thread-local or process-global state.
+- 'Rollback/poison invariants: if FaultHook::MidCommitFailure triggers or any chunk
+  trips, out remains bit-identical to pre-call state (or TransactionMachine enters
+  Poisoned on unrecoverable mid-commit fault).'
+- No raw pointers, no transmute, no unsafe blocks anywhere (#![forbid(unsafe_code)]
+  enforced at crate root and binary root).

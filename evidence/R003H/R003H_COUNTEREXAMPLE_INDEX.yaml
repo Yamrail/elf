@@ -1,0 +1,23 @@
+schema: R003H_COUNTEREXAMPLE_INDEX
+timestamp_utc: '2026-12-27T07:38:04Z'
+new_critical_or_high_counterexamples_in_r003h: 0
+new_counterexamples: []
+cross_language_disagreements: 0
+known_governance_gaps_recorded_as_open_holds:
+- id: GAP-R003H-001
+  severity: MEDIUM
+  control: yr-env-gate
+  detail: Schema YAMRAIL-MCAF-ENV-MANIFEST-GATE-N01-R001 is designed for open-weight
+    LLM deployments; ELF physics crate artifacts were mapped into schema slots as
+    a partial adaptation.
+- id: GAP-R003H-002
+  severity: LOW
+  control: factory-gate
+  detail: Library-only crate in ingridge-gen-os without a standalone CLI binary; verified
+    via offline unit tests only.
+- id: GAP-R003H-003
+  severity: LOW
+  control: ingridge-commit-pin
+  detail: Work order cited commit b195d7498dd0f30fe83bf232c78839715424659d for v0.5.1-r005,
+    whereas upstream tag resolves to 89cc7b636ee5a6d71712f01780a32089b2b60b83 and
+    HEAD is 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4.

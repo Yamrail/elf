@@ -1,0 +1,19 @@
+schema: R003H_RUST_REGRESSION_REPORT
+timestamp_utc: '2026-12-27T07:38:04Z'
+cross_language_455_cases:
+  total_cases: 455
+  python_r003g_vs_rust_r003h_exact_matches: 455
+  rust_vs_decimal80_oracle_exact_matches: 399
+  rust_vs_decimal80_oracle_safe_compatible: 455
+  disagreements_count: 0
+  disagreements: []
+historical_counterexample_regression:
+  r003c_ce001_to_ce008: 8/8 PASS (cargo test test_r003c_ce001_to_ce003_fem + test_r003c_ce004_to_ce008_non_fem)
+  r003d_ce001_to_ce002: 2/2 PASS (cargo test test_r003d_and_r003f_numerical_boundaries)
+  r003f_ce001_to_ce009: 9/9 PASS (cargo test integration suite)
+  state_integrity_108_combinations: 108/108 PASS (0 partial state corruptions, rollback/poison
+    verified)
+evaluator_mutation_audit:
+  total_mutations: 10
+  mutations_caught: 10
+  pass: true

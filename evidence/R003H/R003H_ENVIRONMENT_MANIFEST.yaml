@@ -1,0 +1,24 @@
+schema: R003H_ENVIRONMENT_MANIFEST
+timestamp_utc: '2026-12-27T07:38:04Z'
+execution_environment: HOSTED_VM_SANDBOX
+timing_validity: VM_CONTENDED_REF
+oq002_threshold_lock: MEASURED_PENDING
+toolchain:
+  rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+  cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+  clippy: clippy 0.1.100 (20ddd01716 2026-11-25)
+  python: 3.11.2
+  numpy: 2.1.3
+  arch: x86_64
+  os: Linux-6.12.117+-x86_64-with-glibc2.36
+pinned_repositories:
+  nvidia_warp:
+    commit: 39433fae3470d30b0de570652ebedbf2595583b2
+    status: CLEAN
+    license: Apache-2.0
+  ingridge_gen_os:
+    commit: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+    tag_v0_5_1_r005: b195d7498dd0f30fe83bf232c78839715424659d
+    status: CLEAN
+external_crate_dependencies: 0
+unsafe_code_policy: '#![forbid(unsafe_code)]'

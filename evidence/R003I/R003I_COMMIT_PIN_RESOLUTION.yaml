@@ -1,0 +1,14 @@
+schema: R003I_COMMIT_PIN_RESOLUTION
+timestamp_utc: '2026-12-27T07:49:41Z'
+work_order_peeled_commit_verified: true
+executed_governance_commit: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+canonical_baseline_candidate_for_human_decision:
+  option_a_historical_tag:
+    tag: v0.5.1-r005
+    peeled_commit: b195d7498dd0f30fe83bf232c78839715424659d
+  option_b_current_executed_head:
+    tag: v0.5.3-rc.1
+    commit: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+    reason: Includes Option 2 AGPL core/ isolation and PQ11_LICENSE_POLICY
+silent_promotion_prohibited: true
+human_decision_required: true

@@ -1,0 +1,9 @@
+schema: R003I_FACTORY_GATE_ADAPTER_REPORT
+timestamp_utc: '2026-12-27T07:49:41Z'
+factory_gate_crate_type: Rust library (rlib only, no [[bin]] target in upstream ingridge-gen-os)
+offline_cargo_test_rc: 0
+cli_adapter_assessment: Required only if factory-gate checks must run over process
+  boundary; ELF R003I uses isolated 9-rule pack + yr-calc-gate + yr-gen-supervisor
+  + yr-pub-quarantine without modifying upstream ingridge-gen-os.
+uncovered_path_explicitly_recorded: Direct CLI invocation of factory-gate remains
+  GOVERNANCE_GAP until upstream or Human-Gate-approved adapter provides a binary.

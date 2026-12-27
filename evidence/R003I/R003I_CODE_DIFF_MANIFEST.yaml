@@ -1,0 +1,11 @@
+schema: R003I_CODE_DIFF_MANIFEST
+timestamp_utc: '2026-12-27T07:51:19Z'
+elf_crate_files_modified: 0
+upstream_warp_files_modified: 0
+upstream_ingridge_files_modified: 0
+r003h_artifacts_modified: 0
+new_isolated_r003i_scripts:
+- intermediate/elf_r003i_harness/src/main.rs
+- intermediate/elf_r003i_part1_forensics.py
+- intermediate/elf_r003i_part2_governance.py
+- intermediate/elf_r003i_part3_remediation_and_final.py

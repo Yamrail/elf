@@ -1,0 +1,21 @@
+schema: R003I_INGRIDGE_PROVENANCE_REPORT
+timestamp_utc: '2026-12-27T07:49:41Z'
+gap_id: GAP-R003H-003
+repository: https://github.com/Yamrail/ingridge-gen-os
+tag_name: v0.5.1-r005
+tag_object_sha1: 89cc7b636ee5a6d71712f01780a32089b2b60b83
+peeled_tag_commit_sha1: b195d7498dd0f30fe83bf232c78839715424659d
+repository_head_sha1: 16db397fc9acff14cb6ef1fbb43b00f6ad0dded4
+head_tree_sha1: d48a8f6d0475035c0b093d6529bb0e323cc6f155
+working_tree_status: CLEAN
+executable_sha256:
+  yr-env-gate: 3201afd7f698df4293bb7fce7a29d462ab4f25520e66f85d8cc425476cbce594
+  yr-gen-supervisor: ee59484366ca260495e3cb0ec876db298664327189978155cdf80e1734e66217
+  yr-gates: 06c4aadc174a05b293068754f364cb30400bec92fb50ef0080da9eb9f7bddc95
+  yr-calc-gate: a12632f91f3872fd8875f8f92d73825d6c1dfa187de6396a29652fb441de16b1
+  yr-pub-quarantine: d6b6bd484eeb9e23e48fea6d7d90deb018e9003549390655bfd4e1d94dd013f1
+discrepancy_root_cause: v0.5.1-r005 is an annotated Git tag object (89cc7b636ee5a6d71712f01780a32089b2b60b83)
+  whose peeled commit is EXACTLY b195d7498dd0f30fe83bf232c78839715424659d (matching
+  the R003H work order). In R003H, the compiled binaries were built from HEAD (16db397fc9acff14cb6ef1fbb43b00f6ad0dded4,
+  v0.5.3-rc.1, 21 commits ahead of v0.5.1-r005, adding Option 2 AGPL core/ split and
+  PQ11_LICENSE_POLICY).

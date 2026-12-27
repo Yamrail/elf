@@ -1,0 +1,16 @@
+schema: R003I_COUNTEREXAMPLE_INDEX
+timestamp_utc: '2026-12-27T07:51:19Z'
+new_critical_counterexamples: 0
+new_high_counterexamples: 0
+new_medium_counterexamples: 0
+non_exact_56_audited_and_explained: 56
+open_governance_gaps_after_r003i:
+- id: GAP-R003I-001
+  origin: GAP-R003H-001
+  status: PROPOSED_SCHEMA_VERIFIED_PENDING_HUMAN_GATE_ADOPTION
+- id: GAP-R003I-002
+  origin: GAP-R003H-002
+  status: LIBRARY_ONLY_FACTORY_GATE_CLI_ADAPTER_PENDING_HUMAN_GATE
+- id: GAP-R003I-003
+  origin: GAP-R003H-003
+  status: PROVENANCE_RESOLVED_CANONICAL_PIN_PENDING_HUMAN_GATE

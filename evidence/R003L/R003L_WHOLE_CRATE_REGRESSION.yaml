@@ -1,0 +1,98 @@
+schema: R003L_WHOLE_CRATE_REGRESSION
+task_id: TASK-ELF-R003L-CRITICAL-NUMERIC-REMEDIATION
+timestamp_utc: '2026-12-27T08:39:34Z'
+cargo_verification:
+  cargo_test_offline_all_targets_rc: 0
+  cargo_clippy_deny_warnings_rc: 0
+  cargo_build_release_rc: 0
+  external_dependencies: 0
+  unsafe_code_blocks: 0
+regression_matrix:
+  historical_19_counterexamples: 19/19 PASS
+  state_integrity_108_combinations: 108/108 PASS (0 violations)
+  numerical_oracle_455_cases:
+    exact: 399/455
+    safe_compatible: 455/455
+    false_negatives: 0
+    false_positives: 0
+    classify_fast_divergences: 0
+    strict_evaluator_passed: true
+  r003k_15_plus_l03_12_adversarial_cases:
+    total: 27
+    false_negatives_before_patch: 3
+    false_negatives_after_patch: 0
+    false_positives_after_patch: 0
+    classify_fast_divergences_before_patch: 7
+    classify_fast_divergences_after_patch: 0
+l04_evaluator_mutations:
+  caught: 12/12
+  details:
+  - mutation: L04_01_reciprocal_overflow_reintroduction
+    detected: true
+    note: Unpatched R003H produces 3 FALSE_NEGATIVEs caught immediately
+  - mutation: L04_02_nan_guard_removal
+    detected: true
+    note: Caught FALSE_NEGATIVE
+  - mutation: L04_03_inverted_acceptance
+    detected: true
+    note: Caught INVERTED accepted as VALID_POSITIVE
+  - mutation: L04_04_collapsed_acceptance
+    detected: true
+    note: Caught COLLAPSED accepted as VALID_POSITIVE
+  - mutation: L04_05_false_negative_injection
+    detected: true
+    note: Caught spoofed SAFE_COMPATIBLE on FN
+  - mutation: L04_06_false_positive_injection
+    detected: true
+    note: Caught FALSE_POSITIVE on VALID_POSITIVE
+  - mutation: L04_07_oracle_result_tampering
+    detected: true
+    note: Caught oracle_error != None
+  - mutation: L04_08_missing_case
+    detected: true
+    note: Caught 454/455 count mismatch
+  - mutation: L04_09_duplicate_case_id
+    detected: true
+    note: Caught duplicate case_id
+  - mutation: L04_10_forged_pass
+    detected: true
+    note: Caught unexecuted PASS spoof
+  - mutation: L04_11_modified_input_bits
+    detected: true
+    note: Caught input bits vs SHA-256 mismatch
+  - mutation: L04_12_modified_evidence_digest
+    detected: true
+    note: Caught tampered SHA-256 digest
+performance_regression_vm_contended_ref:
+  timing_validity: VM_CONTENDED_REF
+  oq002_threshold_lock: MEASURED_PENDING
+  before_r003h_n4000:
+    p50_us: 257.15
+    p95_us: 264.11
+    p99_us: 267.33
+    max_us: 269.44
+    peak_scratch_bytes: 256000
+    digest_or_status: 98c6494d47998b7837311157ccc6ce6d331d56667469a726ef884aac33c56cee
+  after_r003l_n4000:
+    p50_us: 290.44
+    p95_us: 298.65
+    p99_us: 304.36
+    max_us: 357.18
+    peak_scratch_bytes: 256000
+    digest_or_status: 98c6494d47998b7837311157ccc6ce6d331d56667469a726ef884aac33c56cee
+  after_r003l_fault_head:
+    p50_us: 6.5
+    p95_us: 7.86
+    p99_us: 31.45
+    max_us: 31.45
+    peak_scratch_bytes: 256000
+    digest_or_status: INTACT
+  after_r003l_fault_tail:
+    p50_us: 268.57
+    p95_us: 277.44
+    p99_us: 292.92
+    max_us: 292.92
+    peak_scratch_bytes: 256000
+    digest_or_status: INTACT
+  determinism_cross_run_identical: true
+  determinism_matches_pre_patch_normal_mesh: true

@@ -1,0 +1,29 @@
+ELF (Edge / Legacy Fail-closed) Standalone Rust Crate (R003H)
+Charter: YR-ELF-CHARTER-R001
+Boundary Notice:
+- Independent clean-room Rust implementation of Warp-compatible CPU fail-closed shell.
+- Zero source copied from Fairy (Yamrail/atg-physics-core, AGPL-3.0-or-later).
+- Zero Cargo dependency or linking against Ingridge Generation OS core/yr-gen-supervisor (AGPL-3.0-only).
+- Reference baseline: NVIDIA Warp commit 39433fae3470d30b0de570652ebedbf2595583b2 (Apache-2.0).
+- Legal/License Compliance Status: HUMAN_LEGAL_REVIEW_REQUIRED.
+
+---
+License Boundary Decision Notice (R003P — LIC-R003P-001 Resolved by Human Gate G1):
+- Human Gate G1 approved Apache-2.0 for ELF as a standalone clean-room shell component, aligned with reference upstream NVIDIA Warp (Apache-2.0).
+- Zero Fairy (AGPL-3.0-or-later) or Ingridge core (AGPL-3.0-only) source code is copied or linked.
+- Final legal compliance remains subject to human legal review (HUMAN_LEGAL_REVIEW_REQUIRED).
+
+---
+Mandatory Respect Statement (Japanese):
+本プロジェクトは、数学、幾何学、数値解析、物理シミュレーション、ソフトウェア工学の分野で積み重ねられてきた先人の研究と実装、ならびにオープンソースコミュニティの成果に深い敬意を表します。
+
+私たちの実装は、これらの基礎的成果を自らの独創として主張するものではありません。
+
+先行研究、既存実装、第三者の権利、ライセンス条件を尊重し、可能な限り正確な帰属と謝辞を維持します。
+
+Mandatory Respect Statement (English):
+This project expresses deep respect for the researchers, engineers, and open-source contributors whose foundational work in mathematics, geometry, numerical analysis, physics simulation, and software engineering made this work possible.
+
+We do not claim these foundational achievements as our own inventions.
+
+We are committed to respecting prior work, third-party rights, applicable licenses, and accurate attribution.

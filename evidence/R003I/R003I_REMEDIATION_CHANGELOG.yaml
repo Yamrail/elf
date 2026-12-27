@@ -1,0 +1,33 @@
+schema: R003I_REMEDIATION_CHANGELOG
+timestamp_utc: '2026-12-27T07:51:19Z'
+core_crate_source_changes: 0
+core_crate_rationale: I01-I04 forensic audit confirmed 0 defects in `elf` single Rust
+  crate (0 false positives, 0 false negatives, 0 wrong degeneracy classes, 0 state
+  corruptions across 108 combos, 0 steady-state allocations, 0 unsafe blocks, 0 external
+  deps). No core crate mutation was required.
+governance_and_ivv_remediations_in_isolated_generation:
+- change_id: CHG-R003I-001
+  linked_finding: I03_EVALUATOR_HARDENING
+  description: Replaced simple evaluator with strict_independent_evaluator checking
+    count, unique case_id, input SHA-256, oracle_error, unexecuted PASS spoofing,
+    and strict SAFE_COMPATIBLE legality (14/14 adversarial injections detected).
+  status: REMEDIATED_VERIFIED
+- change_id: CHG-R003I-002
+  linked_finding: GAP-R003H-001
+  description: Authored dedicated 18-field non-LLM physics crate env-gate schema (R003I_ELF_ENV_GATE_SCHEMA.yaml)
+    and isolated verifier passing 11/11 positive & negative tests with zero regression
+    on upstream LLM schema.
+  status: REMEDIATED_IN_ISOLATED_GENERATION_PENDING_HUMAN_GATE
+- change_id: CHG-R003I-003
+  linked_finding: GAP-R003H-002
+  description: Integrated real compiled yr-calc-gate (MemoryBudget & safety-factor)
+    and yr-gates fail-closed checks + defined 9-rule ELF governance rulepack (9/9
+    mutations caught); documented factory-gate library-only CLI gap transparently.
+  status: PARTIAL_REMEDIATED_LIBRARY_GAP_OPEN
+- change_id: CHG-R003I-004
+  linked_finding: GAP-R003H-003
+  description: Resolved annotated tag v0.5.1-r005 (89cc7b63...) -> peeled commit (b195d749...,
+    matching work order) vs executed HEAD (16db397f..., v0.5.3-rc.1) without mutating
+    upstream repo or R003H evidence.
+  status: REMEDIATED_VERIFIED_PENDING_HUMAN_PIN_DECISION
+failed_remediation_attempts: []

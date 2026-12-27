@@ -1,0 +1,51 @@
+schema: "YR_ELF_R003O_EVIDENCE_MANIFEST"
+revision: "R003O"
+date: "2026-12-27"
+manifest_upload: "EXCLUDED"
+maximum_uploaded_files: 5
+source_modification_prohibited_verified: true
+uploaded_deliverables:
+  - filename: "R003O_INVERSE_MASS_ORACLE_AUDIT.csv"
+    sha256: "cab3a88511bffd5fdf0a700f477472f38222cef6c5e2dd1317e4f7d4a7fec5c6"
+    bytes: 2932
+  - filename: "R003O_INDEX_BOUNDARY_RESULTS.csv"
+    sha256: "a83f496bdc73f327279a18c5ce7614fa3a7e521b75a86f43ae39df5da529df29"
+    bytes: 5783
+  - filename: "R003O_FAIRY_REACHABILITY_MATRIX.csv"
+    sha256: "7d7b186d0c4cf2e488e8eca6d7639f791cdbb47d27f8ea9715e930c1f473c4a0"
+    bytes: 2329
+  - filename: "R003O_SUBNORMAL_CONTRACT_DECISION.yaml"
+    sha256: "4bced797058bb4c25abee4257fd849203c8687e657ec2948a27cb1aa9887f403"
+    bytes: 3085
+  - filename: "R003O_HUMAN_GATE_REVIEW_PACKAGE.yaml"
+    sha256: "1db930b81c7574bdeb60998b028453064af8eed0648bb69d043ec84e0ca497a2"
+    bytes: 4514
+r003n_readonly_crate_hashes:
+  Cargo.lock: "bb170ba5a8d69d5da4a29d617bcd5ddfa5fac079ad25461ecda1fb667f80dc18"
+  Cargo.toml: "bfeae533124eac0339228984d6bbfe3595f1c770a19bbc1ab96d028eadc41516"
+  LICENSE: "20a2ab65c0bb269dca624948a9f23b9d09d08f2b1f7864eeef2876691a48502b"
+  NOTICE: "c3ee5d9a414e8a5d77a3175746da3f9d2a2f3371a4fd10e5f28ccb3672a09a98"
+  src/api.rs: "338eb8bda3df0b21923a331975441395d174843169bbac75a14c5249412a0eed"
+  src/bin/elf_cli_harness.rs: "804ee9fe51cf8458cf56a76b93bea724a09e23df72ee3439002bba5299d8d444"
+  src/bvh.rs: "974473a4175c803c7d291f55e2ecf94330eafd88e30a108ef794597d5bbfa5aa"
+  src/circuit_breaker.rs: "73c8acd4106db7b015c7ff70de2a01b52610487b76de94e6d8449dd9bc7cd6e7"
+  src/closest.rs: "73bb7f931a23fff9ce3b6dc6f318f14a199e2ea8b275b78de8df9deed024fab1"
+  src/errors.rs: "e871b7ad15b3957002e459d8477598e5257bca345344dd55217c88aad213d9e5"
+  src/evidence.rs: "252b4fc88fb0697554f00bc0b871f76cfeb4f9480680f9e6ed5cb1e4decf9257"
+  src/fem.rs: "3052273b51a33067b31ab5c806f1f0264931875a806069cd650187087a342bed"
+  src/hashgrid.rs: "1673f410d615b63992eb4cc1a74c9f25cb4f8bd1c0defd06eea486cf541a07ac"
+  src/indices.rs: "17660edb8f190a3840dd033de98f79287609c0c9790f169e0a04e049abcd0076"
+  src/intersect.rs: "1b4330909964b356250d6546c3b2b8c2a6a47335220f1a3435cf744df1dea235"
+  src/lib.rs: "ab2e3ae6f832b9385758d9609db025a736f46c3cce59fc9034452d86fb3c80e5"
+  src/memory_budget.rs: "5252624706d032679d73bf69c68f1fd0f358a5bfd24b48ecff722c85e69f224f"
+  src/numeric.rs: "5fb61e7a4db00a14eafa6536b4f3564b9c15b60a79307f630904cf8359e1dd40"
+  src/scratch.rs: "ad9ae6f64a0b7dc1c7167eb0aab1f5159fb9caaa2698038268c980d89a4986b9"
+  src/sparse.rs: "2deace93a51e4eb6196ace6b8bba3fc3323c4e0eb5933e7c838ea561daceeb4c"
+  src/transaction.rs: "4421b01f0464722aa3ef0b484b249d4ac9a85c21d7eb12c238621d986bba302e"
+  tests/r003h_integration_tests.rs: "9741302d0ba4d7e076c9f1382a29a432a3d1b8cba8d3d364f2e842c3e9d7522a"
+r003n_readonly_evidence_hashes:
+  R003N_CONTRACT_REMEDIATION_DIFF.md: "2a1ed875fc970ae6c4bbaec1cff88526fde6151bba3946355c1a1a3af51dec01"
+  R003N_ADVERSARIAL_CONTRACT_RESULTS.csv: "b14bfd7a6d11be1f75976ab2e614f1f9e4064dd78c9a00ca8ac04992b3a2e77f"
+  R003N_ATOMICITY_EVIDENCE_FORENSICS.csv: "54d036b5975c3d5a023b02d1d173acb9822d6850cf104ed370b1c9935c5c95fc"
+  R003N_WHOLE_CRATE_AND_GOVERNANCE.yaml: "865278e9fdb8ab48484657587ace646bb8b64582326e6dbb68e431c78a1583a6"
+  R003N_HUMAN_GATE_REVIEW_PACKAGE.yaml: "549b37fdc3fe04acb6c0f16bbaced885e0625cc11d9437a367c3daed26b8918f"

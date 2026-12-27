@@ -1,0 +1,13 @@
+trace_point,status,rust_path_value_or_bits,tracer_value_or_bits,comparison,explanation
+01_input_coordinates,FINITE_SUBNORMAL,"0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd","0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd,0000000000000000,0000000000000000,0000000000000000,000000000c1069cd",EXACT_MATCH,"All 12 coords finite; non-zero coords = 1e-315 (exp=0, subnormal)"
+02_edge_vectors,FINITE_SUBNORMAL,"e1=[000000000c1069cd,0000000000000000,0000000000000000]","e1=[000000000c1069cd,0000000000000000,0000000000000000]",EXACT_MATCH,Exact subtraction from 0.0; no underflow/overflow
+03_edge_subtraction_status,ALL_FINITE,true,true,EXACT_MATCH,Passes finite3 check in Rust src/numeric.rs:101 and tracer
+04_global_scale,s=1.000000e-315,000000000c1069cd,000000000c1069cd,EXACT_MATCH,s = 1e-315 < 1.0/f64::MAX (5.562684646268003e-309)
+05_inv_s_and_normalized_edges,FIRST_NAN_ORIGIN,inv_s=7ff0000000000000(+INF); 0.0*inv_s=fff8000000000000(NaN),inv_s=7ff0000000000000(+INF); 0.0*inv_s=fff8000000000000(NaN),IDENTICAL_DEFECT_BOTH_PATHS,CRITICAL: src/numeric.rs:152 `inv_s = 1.0 / s` overflows to +INF; line 153 `0.0 * +INF` creates NaN in BOTH Rust and R003J tracer! (Direct `e/s` gives exact 1.0 and 0.0 with det=1.0)
+06_reference_edge_norms,NAN_PROPAGATED,7ff8000000000000,7ff8000000000000,IDENTICAL_NAN,"dot3(u, u) propagates NaN"
+07_reference_volume,NAN_PROPAGATED,7ff8000000000000,7ff8000000000000,IDENTICAL_NAN,ref_u_vol = NaN
+08_normalized_determinant,NAN_PROPAGATED,fff8000000000000,fff8000000000000,IDENTICAL_NAN,det_u = NaN (whereas exact e/s gives det_u = 1.0)
+09_error_bound,NAN_PROPAGATED,7ff8000000000000,7ff8000000000000,IDENTICAL_NAN,err_bound = 32*eps*NaN = NaN
+10_relative_quality,NAN_PROPAGATED,fff8000000000000,fff8000000000000,IDENTICAL_NAN,rel_q = NaN / NaN = NaN
+11_first_triggered_condition,ALL_NAN_COMPARISONS_FALSE,NONE_FALLTHROUGH_TO_LINE_254,NONE_VALID_POSITIVE,SILENT_FAIL_OPEN_BUG,"All 5 guards in src/numeric.rs (det_u==0, abs(det_u)<=err_bound, det_u<0, !labels.is_empty(), rel_q<1e-12) evaluate to FALSE on NaN!"
+12_final_classification,CLASSIFY_VS_FAST_DIVERGENCE,classify_tet_normalized=VALID_POSITIVE | validate_tet_fast=False,R003J_old_tracer=NONE_VALID_POSITIVE | R003K_new_tracer=INVALID_NUMERIC_TRACE,CONFIRMED_RUST_NUMERIC_DEFECT,classify_tet_normalized returns VALID_POSITIVE by NaN fall-through while validate_tet_fast returns false (None)!

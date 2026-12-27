@@ -1,0 +1,19 @@
+schema: R003H_SINGLE_CRATE_INTEGRATION_REPORT
+timestamp_utc: '2026-12-27T07:38:04Z'
+crate_path_relative: intermediate/elf_r003h_governed/elf_crate
+module_count: 15
+rust_source_files: 18
+total_rust_loc: 2164
+external_dependencies: 0
+unsafe_code_forbid_enforced: true
+unsafe_keyword_violations: []
+cargo_test_offline:
+  returncode: 0
+  elapsed_ms: 169.62
+cargo_clippy_deny_warnings:
+  returncode: 0
+  elapsed_ms: 62.24
+cargo_build_release:
+  returncode: 0
+  elapsed_ms: 45.32
+integration_status: PASS

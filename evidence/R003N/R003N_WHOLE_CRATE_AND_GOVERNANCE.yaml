@@ -1,0 +1,141 @@
+schema: "YR_ELF_R003N_WHOLE_CRATE_AND_GOVERNANCE"
+revision: "R003N"
+date: "2026-12-27"
+baseline_integrity:
+  r003l_crate_untouched: true
+  r003m_evidence_untouched: true
+  prohibited_files_untouched: true
+  changed_crate_files:
+    - "src/fem.rs"
+    - "tests/r003h_integration_tests.rs"
+cargo_verification:
+  cargo_test_rc: 0
+  cargo_clippy_rc: 0
+  cargo_build_release_rc: 0
+  test_summaries:
+    - "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    - "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    - "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s"
+contract_and_oracle_revalidation:
+  before_audit_exec_mismatches: 10
+  after_audit_exec_mismatches: 0
+  after_false_negatives: 0
+  after_false_positives: 0
+  n02_mesh_checks:
+    - test_id: "mixed_valid_invalid_mesh"
+      audit_faults: 1
+      fem_rejected: true
+      state_unchanged: true
+      parity_ok: true
+    - test_id: "invalid_element_at_chunk_head"
+      audit_faults: 1
+      fem_rejected: true
+      state_unchanged: true
+      parity_ok: true
+    - test_id: "invalid_element_at_chunk_middle"
+      audit_faults: 1
+      fem_rejected: true
+      state_unchanged: true
+      parity_ok: true
+    - test_id: "invalid_element_at_chunk_tail"
+      audit_faults: 1
+      fem_rejected: true
+      state_unchanged: true
+      parity_ok: true
+    - test_id: "shared_node_accumulation_overflow"
+      audit_faults: 7
+      fem_rejected: true
+      state_unchanged: true
+      parity_ok: true
+  r003l_regressions:
+    r003l_27_adv:
+      count: 27
+      fn: 0
+      classify_fast_div: 0
+    r003l_455_oracle:
+      count: 455
+      fn: 0
+      classify_fast_div: 0
+n04_adversarial_evidence_tests:
+  clean_forensics_errors: 0
+  detected: "8/8"
+  results:
+    - adversarial_test: "true_state_corruption_injection"
+      expected_error: "TRUE_STATE_CORRUPTION_OR_SWAPPED_HASH"
+      detected: true
+    - adversarial_test: "swapped_post_hash"
+      expected_error: "FORGED_PRE_EQUALS_POST"
+      detected: true
+    - adversarial_test: "swapped_reuse_hash"
+      expected_error: "SWAPPED_REUSE_HASH"
+      detected: true
+    - adversarial_test: "forged_pre_equals_post"
+      expected_error: "FORGED_PRE_EQUALS_POST"
+      detected: true
+    - adversarial_test: "missing_state_domain"
+      expected_error: "MISSING_OR_INVALID_STATE_DOMAIN"
+      detected: true
+    - adversarial_test: "missing_measurement_phase"
+      expected_error: "MISSING_OR_INVALID_PHASE"
+      detected: true
+    - adversarial_test: "modified_hash_digest"
+      expected_error: "MODIFIED_OR_INVALID_HASH_DIGEST"
+      detected: true
+    - adversarial_test: "duplicate_test_id"
+      expected_error: "DUPLICATE_TEST_ID"
+      detected: true
+n06_evaluator_mutations:
+  detected: "11/11"
+  results:
+    - mutation_id: "missing_physical_volume_guard"
+      detected: true
+    - mutation_id: "audit_execution_contract_mismatch"
+      detected: true
+    - mutation_id: "subnormal_q_unauthorized_commit"
+      detected: true
+    - mutation_id: "false_negative_injection"
+      detected: true
+    - mutation_id: "false_positive_injection"
+      detected: true
+    - mutation_id: "partial_state_corruption"
+      detected: true
+    - mutation_id: "swapped_state_hash"
+      detected: true
+    - mutation_id: "forged_equality"
+      detected: true
+    - mutation_id: "missing_test_case"
+      detected: true
+    - mutation_id: "modified_input_bits"
+      detected: true
+    - mutation_id: "modified_evidence_digest"
+      detected: true
+n07_ingridge_governance:
+  execution:
+    yr_env_gate_valid_rc: 0
+    generation_seal_r003l_rc: 0
+    generation_seal_r003n_rc: 0
+    generation_activate_r003l_rc: 0
+    generation_activate_r003n_rc: 0
+    generation_rollback_rc: 0
+    generation_reactivate_r003n_rc: 0
+    ledger_verification_rc: 0
+    publication_quarantine_rc: 0
+    yr_calc_gate_budget_rc: 0
+    generation_ledger_sha256: "0873681bfa36fc3182581aa32cfb3a7c9877d10cdb9bbf0cfed60ee15ca87faf"
+  negative_tests:
+    invalid_environment: true
+    modified_source_digest: true
+    modified_oracle_digest: true
+    modified_regression_digest: true
+    unauthorized_generation: true
+    corrupted_ledger: true
+    invalid_release_metadata: true
+  all_passed: true
+  reference:
+    executed_commit: "16db397fc9acff14cb6ef1fbb43b00f6ad0dded4"
+    role: "REPRODUCIBILITY_REFERENCE_ONLY"
+    canonical_pin: "HUMAN_DECISION_PENDING"
+  unresolved_gaps_preserved:
+    - "GAP-R003H-001"
+    - "GAP-R003H-002"
+    - "GAP-R003H-003"

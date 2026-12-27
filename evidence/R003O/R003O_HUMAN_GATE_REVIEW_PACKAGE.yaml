@@ -1,0 +1,100 @@
+schema: "YR_ELF_R003O_HUMAN_GATE_REVIEW_PACKAGE"
+revision: "R003O"
+date: "2026-12-27"
+overall_disposition: "HOLD_PENDING_FAIRY_SOURCE_AND_SUBNORMAL_CONTRACT_HUMAN_GATE"
+source_modification_prohibited_verified: true
+objective_verdicts:
+  O01_INVERSE_MASS_ORACLE_FALSIFICATION: "RESOLVED_EVALUATOR_DEFECT_CONFIRMED (13/13 oracle-vs-Rust-f64 consistent; R003N CSV oracle was RIGHT, R003N evaluator label & diff prose were WRONG -> CE-R003O-001)"
+  O02_AUDIT_API_INDEX_BOUNDARY_FALSIFICATION: "PASS (13/13 cases zero panics, zero state corruption; negative/OOB indices rejected with Err(IndexOutOfBounds) by both APIs; documented CB delta: audit read-only cb_open=false vs execute cb_open=true)"
+  O03_FAIRY_DOWNSTREAM_INVERSE_MASS_REACHABILITY: "UNKNOWN_HOLD (ELF crate = NOT_REACHABLE_BY_CODE / NOT_IMPLEMENTED; Fairy Yamrail/atg-physics-core = UNKNOWN because Fairy source is absent from sandbox)"
+  O04_SUBNORMAL_CONTRACT_DECISION_EVIDENCE: "READY_FOR_HUMAN_GATE (3 options documented; zero unapproved threshold changes)"
+  O05_INDEPENDENT_REVALIDATION_AND_GOVERNANCE: "PASS (10/10 evaluator mutations detected; all regressions 0 FN / 0 div / rc=0; Ingridge governance all passed)"
+new_counterexamples:
+  - id: "CE-R003O-001"
+    severity: "MEDIUM"
+    responsibility_class: "EVALUATOR_OR_TRACER"
+    case_id: "M03_VOL_NORMAL_BUT_Q_SUBNORMAL"
+    input_s_hex: "2ab2a27a249e6d21"
+    q_hex: "0004367c48f51a04"
+    inv_q_hex: "7fee622319b8706c"
+    description: "R003N evaluator labeled M03_VOL_NORMAL_BUT_Q_SUBNORMAL (q=5.858667e-309) as HOLD_CONTRACT_UNDEFINED_INV_Q_OVERFLOWS and R003N diff prose claimed 1/q overflows for phys_vol in [2^-1022, 2^-1021). Exact Decimal(120) and Rust f64 prove 1/q = 1.706873e+308 < f64::MAX (NORMAL_REPRESENTABLE). True overflow occurs ONLY at q <= 2^-1024 (phys_vol == F64_MIN_NORMAL)."
+    remediation_proposal: "Use exact Decimal(120) cutoff (2^1024 - 2^970) in evaluator status labels and never hardcode prose overflow ranges without independent oracle verification."
+independent_revalidation:
+  r003n_22_contract_cases:
+    count: 22
+    audit_exec_mismatches: 0
+  r003m_20_physical_cases_subset:
+    count: 20
+    audit_exec_mismatches: 0
+  r003l_27_adversarial_cases:
+    count: 27
+    fn: 0
+    classify_fast_div: 0
+  r003l_455_oracle_cases:
+    count: 455
+    fn: 0
+    classify_fast_div: 0
+  cargo_test_historical_19_and_state_108_rc: 0
+evaluator_mutations:
+  detected: "10/10"
+  results:
+    - mutation_id: "inverse_mass_overflow_misclassified_normal"
+      detected: true
+    - mutation_id: "inverse_mass_boundary_off_by_one"
+      detected: true
+    - mutation_id: "negative_index_accepted"
+      detected: true
+    - mutation_id: "out_of_range_index_accepted"
+      detected: true
+    - mutation_id: "panic_hidden_as_pass"
+      detected: true
+    - mutation_id: "missing_case"
+      detected: true
+    - mutation_id: "duplicate_case_id"
+      detected: true
+    - mutation_id: "forged_pass"
+      detected: true
+    - mutation_id: "modified_input_bits"
+      detected: true
+    - mutation_id: "modified_evidence_digest"
+      detected: true
+ingridge_governance:
+  environment_gate_rc: 0
+  generation_seal_rc:
+    - "0"
+    - "0"
+  generation_activate_rc:
+    - "0"
+    - "0"
+  generation_rollback_rc: 0
+  ledger_verification_rc: 0
+  publication_quarantine_rc: 0
+  tampered_evidence_rejected: true
+  all_passed: true
+  executed_commit_reproducibility_only: "16db397fc9acff14cb6ef1fbb43b00f6ad0dded4"
+  canonical_pin: "HUMAN_DECISION_PENDING"
+  unresolved_gaps_preserved:
+    - "GAP-R003H-001"
+    - "GAP-R003H-002"
+    - "GAP-R003H-003"
+remaining_unknowns:
+  - "Fairy (Yamrail/atg-physics-core) internal out_nodal_mass consumption and 1.0/M guard status (source not present in sandbox)."
+  - "OBS-R003M-SIBLING-001 (intersect.rs / sparse.rs inv_s = 1.0/s, deferred to separate audit)."
+  - "Bare-metal Arm64 / OQ-002 non-contended timing thresholds."
+remaining_holds:
+  fairy_source_verification: "HOLD (FAIRY_SOURCE_NOT_PRESENT_IN_SANDBOX)"
+  subnormal_q_contract: "HOLD (CONTRACT_UNDEFINED)"
+  public_release: "HOLD"
+  junk02_execution: "HOLD"
+  github_actions_arm64_execution: "HOLD"
+  oq002_threshold_lock: "MEASURED_PENDING"
+  timing_validity: "VM_CONTENDED_REF"
+  safety_certification: "NOT_GRANTED"
+  legal_license_compliance: "HUMAN_LEGAL_REVIEW_REQUIRED"
+  production_readiness: "NOT_ESTABLISHED"
+  human_review_required: true
+  automatic_release: "PROHIBITED"
+  unresolved_governance_gaps:
+    - "GAP-R003H-001"
+    - "GAP-R003H-002"
+    - "GAP-R003H-003"

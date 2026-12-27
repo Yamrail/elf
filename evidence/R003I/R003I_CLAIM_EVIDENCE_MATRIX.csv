@@ -1,0 +1,10 @@
+claim_id,claim,evidence_source,i01_status,notes
+CLM-01,R003H 13 output artifacts SHA-256 unchanged,R003H_EVIDENCE_MANIFEST.yaml,VERIFIED,"13/13 matched, mismatches=0"
+CLM-02,R003H 19 crate source files SHA-256 unchanged,R003H_EVIDENCE_MANIFEST.yaml,VERIFIED,"19/19 matched, mismatches=0"
+CLM-03,"Single crate 15 modules, 0 deps, forbid(unsafe_code)",elf_crate/Cargo.toml + src/lib.rs,VERIFIED,"modules=15, lock=True"
+CLM-04,Historical 19 counterexamples & 108 state combos executed,tests/r003h_integration_tests.rs,VERIFIED,4 integration tests executed offline
+CLM-05,455-case Python vs Rust identical inputs,R003H_CROSS_LANGUAGE_ORACLE_COMPARISON.csv,VERIFIED,455/455 exact match on bit-identical hex inputs
+CLM-06,Decimal(80) oracle independent of Rust/Python impl,elf_r003g_hardened_oracle.py,VERIFIED,independent=True
+CLM-07,56 non-exact cases classified as SAFE_COMPATIBLE,R003H_CROSS_LANGUAGE_ORACLE_COMPARISON.csv,UNDER_FORENSIC_AUDIT_IN_I02,Audited individually in I02
+CLM-08,N=4000 max=1217.73us vs p99=285.38us outlier,R003H_PERFORMANCE_CURVES.csv,UNDER_FORENSIC_AUDIT_IN_I04,Profiled with OS/sched counters in I04
+CLM-09,3 Ingridge GOVERNANCE_GAPs recorded honestly,R003H_COUNTEREXAMPLE_INDEX.yaml,UNDER_REMEDIATION_IN_I05_I07,"Addressed in I05, I06, I07"
